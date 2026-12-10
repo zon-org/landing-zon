@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ZON — Software a medida</title>
+  <meta name="description" content="Grupo de software. Diseñamos, construimos y desplegamos productos a medida. Sin intermediarios: hablás con quien escribe el código.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZON — Software a medida">
+  <meta property="og:description" content="Diseñamos, construimos y desplegamos productos a medida.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='16' y='23' font-family='monospace' font-size='17' fill='%23fff' text-anchor='middle'>Z</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand__mark">ZON</span>
+      <span class="brand__sub">SOFTWARE</span>
+    </div>
+    <!-- TODO: availability is placeholder copy -->
+    <div class="status">
+      <span class="status__dot" aria-hidden="true"></span>DISPONIBLES · Q1 2027
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="hero__copy">
+        <p class="label">Grupo de software</p>
+        <h1>Software que aguanta en producción.</h1>
+        <p class="hero__note">Diseñamos, construimos y desplegamos productos digitales a medida. Equipo chico, entregas cortas, código que se mantiene.</p>
+        <!-- TODO: replace with the real contact address -->
+        <a class="cta" href="mailto:hola@zon.dev?subject=Nuevo%20proyecto">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
+      </div>
+      <!-- photo slot: swap the background-image in styles.css for real photography -->
+      <div class="hero__media"></div>
+    </section>
+
+    <section class="ticker" aria-label="Capacidades">
+      <ul>
+        <li><span>01</span>Diseño de producto</li>
+        <li><span>02</span>Desarrollo web</li>
+        <li><span>03</span>APIs y backend</li>
+        <li><span>04</span>Apps mobile</li>
+        <li><span>05</span>Cloud y DevOps</li>
+      </ul>
+    </section>
+
+    <section class="bento">
+      <div class="bento__copy">
+        <p class="label">Cómo trabajamos</p>
+        <p>Research, diseño, implementación y despliegue en el mismo equipo. Sin capas de intermediarios, sin equipos fantasma.</p>
+        <p>Trabajamos con pocos clientes a la vez para sostener el ritmo. Si el proyecto no encaja, lo decimos en la primera llamada.</p>
+      </div>
+      <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
+      <div class="bento__mosaic">
+        <!-- photo slot -->
+        <div class="cell cell--tall"></div>
+        <div class="cell cell--stat">
+          <span class="stat__num">0</span>
+          <span class="stat__note">Intermediarios. Hablás siempre con quien escribe el código.</span>
+        </div>
+        <!-- photo slot -->
+        <div class="cell cell--photo"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__contact">
+      <a class="footer__mail" href="mailto:hola@zon.dev?subject=Nuevo%20proyecto">hola@zon.dev</a>
+      <button class="footer__copy" type="button" data-copy="hola@zon.dev" aria-label="Copiar el correo de contacto">
+        <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span class="sr-only" aria-live="polite"></span>
+      </button>
+    </div>
+    <div class="footer__meta">
+      <span>ZON · Grupo de software</span>
+      <span>© 2026</span>
+    </div>
+  </footer>
+
+</div>
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var status = btn.querySelector('.sr-only');
+      var restore;
+      var done = function () {
+        btn.classList.add('is-copied');
+        if (status) status.textContent = 'Correo copiado';
+        clearTimeout(restore);
+        restore = setTimeout(function () {
+          btn.classList.remove('is-copied');
+          if (status) status.textContent = '';
+        }, 1600);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+</script>
+</body>
+</html>
