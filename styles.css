@@ -10,7 +10,6 @@
   --mono: "Space Mono", ui-monospace, monospace;
 
   --pad: clamp(16px, 2.5vw, 40px);
-  --nav-h: 64px;
   --ticker-h: 48px;
   --guide-w: 48px;
 
@@ -75,47 +74,6 @@ p { margin: 0; }
   letter-spacing: .12em;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
-}
-
-/* ---------- masthead ---------- */
-.masthead {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: var(--nav-h);
-}
-.masthead > * {
-  display: grid;
-  place-items: center;
-  padding-inline: var(--pad);
-}
-
-.brand { line-height: 1; }
-.brand__mark {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -.01em;
-}
-.brand__sub {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .3em;
-  color: var(--muted);
-  margin-top: 3px;
-}
-
-.status {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-.status__dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 8px;
-  vertical-align: middle;
-  background: var(--accent);
 }
 
 /* ---------- hero ---------- */
