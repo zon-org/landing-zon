@@ -10,7 +10,8 @@
   --mono: "Space Mono", ui-monospace, monospace;
 
   --pad: clamp(16px, 2.5vw, 40px);
-  --ticker-h: 48px;
+  --nav-h: 64px;
+  --tabs-h: 48px;
   --guide-w: 48px;
 
   color-scheme: dark;
@@ -76,6 +77,62 @@ p { margin: 0; }
   font-variant-numeric: tabular-nums;
 }
 
+/* ---------- masthead ---------- */
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: var(--nav-h);
+}
+.masthead > * {
+  display: grid;
+  place-items: center;
+  padding-inline: var(--pad);
+}
+
+.masthead__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 6px;
+}
+.version {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.brand { line-height: 1; }
+.brand__mark {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.brand__sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .3em;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.status {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.status__dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: var(--accent);
+}
+
 /* ---------- hero ---------- */
 .hero {
   display: grid;
@@ -134,31 +191,66 @@ h1 {
 }
 .hero__media { background-image: url("https://picsum.photos/seed/zon-hero/1200/1600?grayscale"); }
 
-/* ---------- ticker ---------- */
-.ticker {
+/* ---------- tabs ---------- */
+.tabs {
   display: flex;
-  align-items: center;
-  min-height: var(--ticker-h);
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
 }
-.ticker ul {
-  flex: 1;
+.tabs__bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 6px 24px;
-  margin: 0;
-  padding: 10px var(--pad);
-  list-style: none;
+  min-height: var(--tabs-h);
+  padding: 6px var(--pad);
 }
-.ticker li {
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  background: none;
+  border: 0;
+  color: var(--muted);
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: .12em;
   text-transform: uppercase;
   white-space: nowrap;
+  cursor: pointer;
+  transition: color .15s linear;
 }
-.ticker li span { color: var(--muted); margin-right: 6px; }
+.tab span { color: var(--muted); }
+.tab:hover { color: var(--fg); }
+.tab.is-active,
+.tab.is-active span { color: var(--accent); }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+.tag {
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- panels ---------- */
+/* every panel shares one grid cell, so switching tabs never changes the page height */
+.panels { display: grid; }
+.panels > * { grid-area: 1 / 1; }
+.panels > [hidden] { display: block; visibility: hidden; }
+/* stretch the bento frame so every tab shows the same block height */
+.panel { display: flex; flex-direction: column; }
+.panel > .bento { flex: 1; }
 
 /* ---------- bento ---------- */
 .bento {
@@ -237,6 +329,53 @@ h1 {
   font-family: var(--mono);
   font-size: 12px;
   line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- services ---------- */
+.services {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 6px 16px;
+  align-items: baseline;
+  padding: 18px 20px;
+}
+.service + .service { border-top: 1px solid var(--line); }
+.service__num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  color: var(--muted);
+}
+.service__name {
+  font-size: clamp(1rem, 1.6vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: -.01em;
+}
+.service__note {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.panel__soon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: clamp(24px, 3vw, 48px) var(--pad);
+}
+.panel__soon p {
+  max-width: 44ch;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
   color: var(--muted);
 }
 
@@ -360,10 +499,14 @@ h1 {
   .cell--tall { grid-row: auto; aspect-ratio: 4 / 5; }
   .cell--photo { aspect-ratio: 4 / 3; }
 
+  .service { grid-template-columns: 32px minmax(0, 1fr); }
+  .service__note { grid-column: 2; }
+
   .footer { grid-template-columns: 1fr; }
   .footer__meta { align-items: flex-start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cta { transition: none; }
+  .tab { transition: none; }
 }

@@ -18,6 +18,21 @@
 <body>
 <div class="page">
 
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand__mark">ZON</span>
+      <span class="brand__sub">SOFTWARE</span>
+    </div>
+    <div class="masthead__meta">
+      <!-- TODO: availability is placeholder copy -->
+      <div class="status">
+        <span class="status__dot" aria-hidden="true"></span>DISPONIBLES · Q1 2027
+      </div>
+      <!-- TODO: bump the version on each release -->
+      <span class="version">v0.1.0</span>
+    </div>
+  </header>
+
   <main>
 
     <section class="hero">
@@ -26,40 +41,101 @@
         <h1>ZON</h1>
         <p class="hero__note">Diseñamos, construimos y desplegamos productos digitales a medida. Equipo chico, entregas cortas, código que se mantiene.</p>
         <!-- TODO: replace with the real contact address -->
-        <a class="cta" href="mailto:hola@zon.dev?subject=Nuevo%20proyecto">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
+        <a class="cta" href="mailto:contacto@zon.net.ar?subject=Nuevo%20proyecto">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
       </div>
       <!-- photo slot: swap the background-image in styles.css for real photography -->
       <div class="hero__media"></div>
     </section>
 
-    <section class="ticker" aria-label="Capacidades">
-      <ul>
-        <li><span>01</span>Diseño de producto</li>
-        <li><span>02</span>Desarrollo web</li>
-        <li><span>03</span>APIs y backend</li>
-        <li><span>04</span>Apps mobile</li>
-        <li><span>05</span>Cloud y DevOps</li>
-      </ul>
+    <section class="tabs" aria-label="Secciones del sitio">
+      <div class="tabs__bar" role="tablist" aria-label="Secciones del sitio">
+        <button class="tab is-active" type="button" role="tab" id="tab-nosotros" aria-controls="panel-nosotros" aria-selected="true"><span>01</span>Nosotros</button>
+        <button class="tab" type="button" role="tab" id="tab-servicios" aria-controls="panel-servicios" aria-selected="false" tabindex="-1"><span>02</span>Servicios</button>
+        <button class="tab" type="button" role="tab" id="tab-proyectos" aria-controls="panel-proyectos" aria-selected="false" tabindex="-1"><span>03</span>Proyectos</button>
+      </div>
     </section>
 
-    <section class="bento">
-      <div class="bento__copy">
-        <p class="label">Cómo trabajamos</p>
-        <p>Research, diseño, implementación y despliegue en el mismo equipo. Sin capas de intermediarios, sin equipos fantasma.</p>
-        <p>Trabajamos con pocos clientes a la vez para sostener el ritmo. Si el proyecto no encaja, lo decimos en la primera llamada.</p>
-      </div>
-      <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
-      <div class="bento__mosaic">
-        <!-- photo slot -->
-        <div class="cell cell--tall"></div>
-        <div class="cell cell--stat">
-          <span class="stat__num">0</span>
-          <span class="stat__note">Intermediarios. Hablás siempre con quien escribe el código.</span>
+    <div class="panels">
+    <section class="panel" id="panel-nosotros" role="tabpanel" aria-labelledby="tab-nosotros" tabindex="0">
+      <section class="bento">
+        <div class="bento__copy">
+          <p class="label">Cómo trabajamos</p>
+          <p>Research, diseño, implementación y despliegue en el mismo equipo. Sin capas de intermediarios, sin equipos fantasma.</p>
+          <p>Trabajamos con pocos clientes a la vez para sostener el ritmo. Si el proyecto no encaja, lo decimos en la primera llamada.</p>
         </div>
-        <!-- photo slot -->
-        <div class="cell cell--photo"></div>
-      </div>
+        <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
+        <div class="bento__mosaic">
+          <!-- photo slot -->
+          <div class="cell cell--tall"></div>
+          <div class="cell cell--stat">
+            <span class="stat__num">0</span>
+            <span class="stat__note">Intermediarios. Hablás siempre con quien escribe el código.</span>
+          </div>
+          <!-- photo slot -->
+          <div class="cell cell--photo"></div>
+        </div>
+      </section>
     </section>
+
+    <section class="panel" id="panel-servicios" role="tabpanel" aria-labelledby="tab-servicios" tabindex="0" hidden>
+      <section class="bento">
+        <div class="bento__copy">
+          <p class="label">Qué hacemos</p>
+          <p>Un solo equipo cubre el ciclo completo: research, diseño, implementación y despliegue. Sin traspasos entre agencias.</p>
+          <p class="tags">
+            <span class="tag">Diseño de producto</span>
+            <span class="tag">Desarrollo web</span>
+            <span class="tag">APIs y backend</span>
+            <span class="tag">Apps mobile</span>
+            <span class="tag">Cloud y DevOps</span>
+          </p>
+        </div>
+        <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
+        <ul class="services">
+          <li class="service">
+            <span class="service__num">01</span>
+            <span class="service__name">Diseño de producto</span>
+            <span class="service__note">Research, prototipos y sistemas de diseño antes de escribir una línea de código.</span>
+          </li>
+          <li class="service">
+            <span class="service__num">02</span>
+            <span class="service__name">Desarrollo web</span>
+            <span class="service__note">Sitios y aplicaciones con foco en performance, accesibilidad y mantenimiento.</span>
+          </li>
+          <li class="service">
+            <span class="service__num">03</span>
+            <span class="service__name">APIs y backend</span>
+            <span class="service__note">Servicios, integraciones y modelos de datos pensados para durar.</span>
+          </li>
+          <li class="service">
+            <span class="service__num">04</span>
+            <span class="service__name">Apps mobile</span>
+            <span class="service__note">iOS y Android con un solo equipo y una sola base de código cuando conviene.</span>
+          </li>
+          <li class="service">
+            <span class="service__num">05</span>
+            <span class="service__name">Cloud y DevOps</span>
+            <span class="service__note">Infraestructura, CI/CD y monitoreo para que el deploy deje de ser un evento.</span>
+          </li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="panel" id="panel-proyectos" role="tabpanel" aria-labelledby="tab-proyectos" tabindex="0" hidden>
+      <section class="bento">
+        <div class="bento__copy">
+          <p class="label">Proyectos</p>
+          <p>Casos en preparación. Estamos documentando los primeros trabajos con permiso de cada cliente.</p>
+          <a class="cta" href="mailto:contacto@zon.net.ar?subject=Nuevo%20proyecto">Pedir referencias <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
+        <div class="panel__soon">
+          <span class="label">Próximamente</span>
+          <p>Mientras tanto, contanos qué necesitás y te mostramos trabajo parecido en la primera llamada.</p>
+        </div>
+      </section>
+    </section>
+    </div>
 
   </main>
 
@@ -91,8 +167,8 @@
       </ul>
     </div>
     <div class="footer__contact">
-      <a class="footer__mail" href="mailto:hola@zon.dev?subject=Nuevo%20proyecto">hola@zon.dev</a>
-      <button class="footer__copy" type="button" data-copy="hola@zon.dev" aria-label="Copiar el correo de contacto">
+      <a class="footer__mail" href="mailto:contacto@zon.net.ar?subject=Nuevo%20proyecto">contacto@zon.net.ar</a>
+      <button class="footer__copy" type="button" data-copy="contacto@zon.net.ar" aria-label="Copiar el correo de contacto">
         <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -111,6 +187,29 @@
 
 </div>
 <script>
+  // tabs
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.classList.toggle('is-active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('keydown', function (e) {
+      var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!dir) return;
+      e.preventDefault();
+      var next = tabs[(i + dir + tabs.length) % tabs.length];
+      next.focus();
+      selectTab(next);
+    });
+  });
+
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
@@ -145,3 +244,4 @@
 </script>
 </body>
 </html>
+
