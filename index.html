@@ -28,8 +28,6 @@
       <div class="status">
         <span class="status__dot" aria-hidden="true"></span>DISPONIBLES · Q1 2027
       </div>
-      <!-- TODO: bump the version on each release -->
-      <span class="version">v0.1.0</span>
     </div>
   </header>
 
@@ -61,9 +59,9 @@
     <section class="panel" id="panel-nosotros" role="tabpanel" aria-labelledby="tab-nosotros" tabindex="0">
       <section class="bento">
         <div class="bento__copy">
-          <p class="label">Visión</p>
+          <p class="label label--strong">Visión</p>
           <p>Valoramos el manejo responsable, seguro y privado de los datos. No compartimos las prácticas predatorias que se han naturalizado en la actualidad.</p>
-          <p class="label">Misión</p>
+          <p class="label label--strong">Misión</p>
           <p>Estamos orientados a solucionar problemas de software desde proyectos pequeños, hasta el desarrollo y mantención de sistemas complejos.</p>
           <p>Estamos a disposición para la participación de otros proyectos, o en brindar soporte en áreas relacionadas si es necesario.</p>
         </div>
@@ -73,61 +71,49 @@
             <div class="member__photo" style="background-image: url('https://picsum.photos/seed/zon-mateo/600/750?grayscale')"></div>
             <div class="member__info">
               <span class="member__name">Mateo Del Lungo</span>
-              <button class="member__profile" type="button" data-profile="profile-mateo">Ver ficha</button>
+              <span class="member__role">Desarrollador</span>
             </div>
-            <div class="folder">
-              <div class="folder__back">
-                <div class="paper"></div>
-                <div class="paper"></div>
-                <div class="paper"></div>
-                <div class="folder__front"></div>
-                <div class="folder__front right"></div>
-              </div>
-              <ul class="folder__links">
-                <li><a href="https://www.linkedin.com/in/mateo-del-lungo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="https://github.com/Mudo0" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              </ul>
-            </div>
+            <button class="folder" type="button" data-profile="profile-mateo" aria-label="Ver la ficha de Mateo Del Lungo">
+              <span class="folder__back">
+                <span class="paper"></span>
+                <span class="paper"></span>
+                <span class="paper"></span>
+                <span class="folder__front"></span>
+                <span class="folder__front right"></span>
+              </span>
+            </button>
           </li>
           <li class="member">
             <div class="member__photo" style="background-image: url('https://picsum.photos/seed/zon-tomas/600/750?grayscale')"></div>
             <div class="member__info">
               <span class="member__name">Tomas Aparicio</span>
-              <button class="member__profile" type="button" data-profile="profile-tomas">Ver ficha</button>
+              <span class="member__role">Desarrollador</span>
             </div>
-            <div class="folder">
-              <div class="folder__back">
-                <div class="paper"></div>
-                <div class="paper"></div>
-                <div class="paper"></div>
-                <div class="folder__front"></div>
-                <div class="folder__front right"></div>
-              </div>
-              <ul class="folder__links">
-                <li><a href="https://www.linkedin.com/in/tomas-aparicio/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                <li><a href="https://github.com/Tomilomi" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-              </ul>
-            </div>
+            <button class="folder" type="button" data-profile="profile-tomas" aria-label="Ver la ficha de Tomas Aparicio">
+              <span class="folder__back">
+                <span class="paper"></span>
+                <span class="paper"></span>
+                <span class="paper"></span>
+                <span class="folder__front"></span>
+                <span class="folder__front right"></span>
+              </span>
+            </button>
           </li>
           <li class="member">
             <div class="member__photo" style="background-image: url('https://picsum.photos/seed/zon-lucila/600/750?grayscale')"></div>
             <div class="member__info">
               <span class="member__name">Lucila Olguin</span>
-              <button class="member__profile" type="button" data-profile="profile-lucila">Ver ficha</button>
+              <span class="member__role">Diseñadora</span>
             </div>
-            <div class="folder">
-              <div class="folder__back">
-                <div class="paper"></div>
-                <div class="paper"></div>
-                <div class="paper"></div>
-                <div class="folder__front"></div>
-                <div class="folder__front right"></div>
-              </div>
-              <ul class="folder__links">
-                <!-- TODO: reemplazar por el LinkedIn real de Luci cuando cree la cuenta -->
-                <li><span class="folder__pending">LinkedIn · pendiente</span></li>
-              </ul>
-            </div>
+            <button class="folder" type="button" data-profile="profile-lucila" aria-label="Ver la ficha de Lucila Olguin">
+              <span class="folder__back">
+                <span class="paper"></span>
+                <span class="paper"></span>
+                <span class="paper"></span>
+                <span class="folder__front"></span>
+                <span class="folder__front right"></span>
+              </span>
+            </button>
           </li>
         </ul>
       </section>
@@ -136,7 +122,7 @@
     <section class="panel" id="panel-servicios" role="tabpanel" aria-labelledby="tab-servicios" tabindex="0" hidden>
       <section class="bento">
         <div class="bento__copy">
-          <p class="label">Qué hacemos</p>
+          <p class="label label--strong">Qué hacemos</p>
           <p>Un solo equipo cubre el ciclo completo: research, diseño, implementación y despliegue. Sin traspasos entre agencias.</p>
           <p class="tags">
             <span class="tag">Diseño de producto</span>
@@ -146,7 +132,7 @@
             <span class="tag">Cloud y DevOps</span>
             <span class="tag">Mantenimiento del sistema</span>
           </p>
-          <p class="label">Metodología de trabajo</p>
+          <p class="label label--strong">Metodología de trabajo</p>
           <p>Implementamos metodologías ágiles, estamos familiarizados con trabajos de campo, plazos cortos, comunicación orgánica con los clientes y entrega de avances según se solicite.</p>
         </div>
         <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
@@ -226,7 +212,7 @@
           <li><a href="https://www.linkedin.com/in/mateo-del-lungo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><span class="profile__pending">Gmail · pendiente</span></li>
           <li><span class="profile__pending">Número · pendiente</span></li>
-          <li><span class="profile__pending">Portfolio · pendiente</span></li>
+          <li><a href="https://portfolio.mateodellungo.com.ar" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
         </ul>
       </section>
       <section>
@@ -254,7 +240,7 @@
           <li><a href="https://www.linkedin.com/in/tomas-aparicio/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><span class="profile__pending">Gmail · pendiente</span></li>
           <li><span class="profile__pending">Número · pendiente</span></li>
-          <li><span class="profile__pending">Portfolio · pendiente</span></li>
+          <li><a href="https://tomilomi.github.io/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
         </ul>
       </section>
       <section>
@@ -303,12 +289,12 @@
         <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <polyline points="20 6 9 17 4 12"></polyline>
         </svg>
-        <span class="sr-only" aria-live="polite"></span>
       </button>
+      <span class="footer__copied" aria-live="polite"></span>
     </div>
     <div class="footer__meta">
       <span>ZON · Grupo de software</span>
-      <span>Última actualización de esta info · v0.1.0</span>
+      <span>Última actualización · Diciembre 2026 · v0.1.0</span>
       <span>© 2026</span>
     </div>
   </footer>
@@ -359,11 +345,11 @@
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
-      var status = btn.querySelector('.sr-only');
+      var status = btn.nextElementSibling;
       var restore;
       var done = function () {
         btn.classList.add('is-copied');
-        if (status) status.textContent = 'Correo copiado';
+        if (status) status.textContent = 'Copiado';
         clearTimeout(restore);
         restore = setTimeout(function () {
           btn.classList.remove('is-copied');

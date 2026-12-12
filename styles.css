@@ -37,18 +37,6 @@ a { color: inherit; text-decoration: none; }
 
 p { margin: 0; }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
 /* ---------- 1px grid shell ---------- */
 /* gap on a line-colored container = every seam is exactly 1px, and borders
    survive the 1-column mobile collapse with no nth-child bookkeeping. */
@@ -76,6 +64,9 @@ p { margin: 0; }
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
+/* small section title inside the copy column */
+/* two classes beat the `.bento__copy p` color rule on purpose */
+.label.label--strong { color: var(--accent); }
 
 /* ---------- masthead ---------- */
 .masthead {
@@ -95,13 +86,6 @@ p { margin: 0; }
   align-items: flex-end;
   justify-content: center;
   gap: 6px;
-}
-.version {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: .14em;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .brand { line-height: 1; }
@@ -250,7 +234,9 @@ h1 {
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--muted);
+  transition: color .15s linear, border-color .15s linear;
 }
+.tag:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ---------- panels ---------- */
 /* every panel shares one grid cell, so switching tabs never changes the page height */
@@ -342,21 +328,13 @@ h1 {
   font-weight: 500;
   letter-spacing: -.01em;
 }
-.member__profile {
-  align-self: flex-start;
-  padding: 0 0 2px;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--line);
+.member__role {
   font-family: var(--mono);
   font-size: 11px;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--fg);
-  cursor: pointer;
-  transition: color .15s linear, border-color .15s linear;
+  color: var(--muted);
 }
-.member__profile:hover { color: var(--accent); border-color: var(--accent); }
 
 /* ---------- member profile dialog ---------- */
 .profile {
@@ -366,7 +344,17 @@ h1 {
   background: var(--bg);
   color: var(--fg);
 }
-.profile::backdrop { background: rgba(0, 0, 0, .7); }
+.profile::backdrop {
+  background: rgba(0, 0, 0, .7);
+  animation: backdrop-in .22s ease;
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+.profile[open] { animation: profile-in .22s ease; }
+@keyframes profile-in {
+  from { opacity: 0; transform: translateY(10px) scale(.985); }
+}
 .profile__head {
   display: flex;
   justify-content: space-between;
@@ -426,7 +414,18 @@ h1 {
   font-family: var(--mono);
   font-size: 12px;
 }
-.profile__list a { color: var(--fg); }
+.profile__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg);
+}
+.profile__list a::after {
+  content: "→";
+  color: var(--muted);
+  transition: transform .15s ease, color .15s ease;
+}
+.profile__list a:hover::after { transform: translateX(3px); color: var(--accent); }
 .profile__list a:hover { color: var(--accent); }
 .profile__pending { color: var(--muted); }
 
@@ -434,14 +433,21 @@ h1 {
 .folder {
   --folder: #2b2b2b;
   --folder-dark: #1e1e1e;
+  display: block;
   position: relative;
   width: 100%;
   max-width: 160px;
   aspect-ratio: 5 / 4;
   margin-top: auto;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
   transition: transform .2s ease-in;
 }
 .folder__back {
+  display: block;
   position: relative;
   width: 100%;
   height: 100%;
@@ -479,44 +485,10 @@ h1 {
   transform-origin: bottom;
   transition: transform .3s ease-in-out;
 }
-.folder__links {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin: 0;
-  padding: 9px 11px;
-  list-style: none;
-  background: #fff;
-  border-radius: 5px;
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transform: translate(-50%, -40%);
-  transition: opacity .2s ease, transform .3s ease-in-out;
-}
-.folder__links a,
-.folder__pending {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  color: #000;
-}
-.folder__links a:hover { text-decoration: underline; }
 .folder:hover { transform: translateY(-8px); }
 .folder:hover .paper { transform: translate(-50%, 0); }
 .folder:hover .folder__front { transform: skew(15deg) scaleY(.6); }
 .folder:hover .right { transform: skew(-15deg) scaleY(.6); }
-.folder:hover .folder__links,
-.folder:focus-within .folder__links {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translate(-50%, -50%);
-}
 
 /* ---------- services ---------- */
 .services {
@@ -625,6 +597,17 @@ h1 {
 .footer__copy.is-copied { color: var(--accent); border-color: var(--accent); }
 .footer__copy.is-copied .icon-copy { display: none; }
 .footer__copy.is-copied .icon-check { display: block; }
+.footer__copied {
+  min-width: 8ch;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity .15s linear;
+}
+.footer__copy.is-copied + .footer__copied { opacity: 1; }
 .footer__meta {
   display: flex;
   flex-direction: column;
@@ -664,8 +647,10 @@ h1 {
   .cta { transition: none; }
   .tab { transition: none; }
   .panels > *:not([hidden]) { animation: none; }
+  .profile[open],
+  .profile::backdrop,
+  .profile__list a::after { animation: none; transition: none; }
   .folder,
   .paper,
-  .folder__front,
-  .folder__links { transition: none; }
+  .folder__front { transition: none; }
 }
