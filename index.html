@@ -199,7 +199,12 @@
     });
   }
   tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () { selectTab(tab); });
+    tab.addEventListener('click', function () {
+      selectTab(tab);
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    });
     tab.addEventListener('keydown', function (e) {
       var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
       if (!dir) return;
