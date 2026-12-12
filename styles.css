@@ -210,9 +210,9 @@ h1 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 0;
+  padding: 8px 14px;
   background: none;
-  border: 0;
+  border: 1px solid var(--line);
   color: var(--muted);
   font-family: var(--mono);
   font-size: 11px;
@@ -220,12 +220,19 @@ h1 {
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition: color .15s linear;
+  transition: color .15s linear, background-color .15s linear, border-color .15s linear;
 }
 .tab span { color: var(--muted); }
-.tab:hover { color: var(--fg); }
 .tab.is-active,
 .tab.is-active span { color: var(--accent); }
+.tab.is-active { border-color: var(--accent); }
+.tab:hover,
+.tab:hover span { color: var(--bg); }
+.tab:hover {
+  background: var(--fg);
+  border-color: var(--fg);
+}
+.tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .tags {
   display: flex;
@@ -247,7 +254,15 @@ h1 {
 /* every panel shares one grid cell, so switching tabs never changes the page height */
 .panels { display: grid; }
 .panels > * { grid-area: 1 / 1; }
-.panels > [hidden] { display: block; visibility: hidden; }
+.panels > [hidden] {
+  display: block;
+  visibility: hidden;
+}
+/* fade the panel in on every tab switch; the previous one leaves instantly, so they never overlap */
+.panels > *:not([hidden]) { animation: panel-in .25s ease; }
+@keyframes panel-in {
+  from { opacity: 0; }
+}
 /* stretch the bento frame so every tab shows the same block height */
 .panel { display: flex; flex-direction: column; }
 .panel > .bento { flex: 1; }
@@ -509,4 +524,5 @@ h1 {
 @media (prefers-reduced-motion: reduce) {
   .cta { transition: none; }
   .tab { transition: none; }
+  .panels > *:not([hidden]) { animation: none; }
 }
