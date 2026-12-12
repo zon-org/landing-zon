@@ -41,7 +41,7 @@
           <p class="hero__note">Observamos, analizamos y solucionamos</p>
           <p class="hero__note">Somos un equipo pequeño que cuenta con habilidades en desarrollo y arquitectura de software, y diseño integral.</p>
         </div>
-        <a class="cta" href="mailto:contacto@zon.net.ar?subject=Nuevo%20proyecto">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
+        <a class="cta js-mail" data-u="contacto" data-d="zon.net.ar" data-s="Nuevo proyecto" href="#">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
       </div>
       <!-- photo slot: swap the background-image in styles.css for real photography -->
       <div class="hero__media"></div>
@@ -68,7 +68,7 @@
         <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
         <ul class="team-grid">
           <li class="member">
-            <div class="member__photo" style="background-image: url('https://picsum.photos/seed/zon-mateo/600/750?grayscale')"></div>
+            <div class="member__photo" style="background-image: url('public/assets/WhatsApp%20Image%202026-03-21%20at%2017.55.24.jpeg')"></div>
             <div class="member__info">
               <span class="member__name">Mateo Del Lungo</span>
               <span class="member__role">Desarrollador</span>
@@ -176,7 +176,7 @@
         <div class="bento__copy">
           <p class="label">Proyectos</p>
           <p>Trabajos documentados con permiso de cada cliente.</p>
-          <a class="cta" href="mailto:contacto@zon.net.ar?subject=Nuevo%20proyecto">Pedir referencias <span aria-hidden="true">→</span></a>
+          <a class="cta js-mail" data-u="contacto" data-d="zon.net.ar" data-s="Nuevo proyecto" href="#">Pedir referencias <span aria-hidden="true">→</span></a>
         </div>
         <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
         <div class="project">
@@ -193,7 +193,9 @@
   </main>
 
   <!-- fichas de cada integrante: native dialog, opened by the "Ver ficha" buttons -->
-  <!-- TODO: completar descripción, Gmail, número, portfolio y herramientas de cada uno -->
+  <!-- Contacto: se arma por JS desde data-* (no texto plano en HTML) para reducir scrapeo básico.
+       Nota: esto NO bloquea bots que ejecuten JS; solo evita la cosecha directa del HTML estático. -->
+  <!-- TODO: completar descripción, portfolio y herramientas de cada uno -->
   <dialog class="profile" id="profile-mateo" aria-labelledby="profile-mateo-title">
     <div class="profile__head">
       <div>
@@ -210,8 +212,9 @@
         <p class="label">Contacto</p>
         <ul class="profile__list">
           <li><a href="https://www.linkedin.com/in/mateo-del-lungo/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-          <li><span class="profile__pending">Gmail · pendiente</span></li>
-          <li><span class="profile__pending">Número · pendiente</span></li>
+          <!-- Formato ofuscado: partir el dato en atributos; JS lo reconstruye al cargar. -->
+          <li><a class="js-mail js-mail-text" data-u="mateodellungo" data-d="gmail.com" href="#" aria-label="Email de Mateo"></a></li>
+          <li><a class="js-tel js-tel-text" data-cc="54" data-a="9 351" data-b="753" data-c="6490" href="#" aria-label="Teléfono de Mateo"></a></li>
           <li><a href="https://portfolio.mateodellungo.com.ar" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
         </ul>
       </section>
@@ -238,7 +241,9 @@
         <p class="label">Contacto</p>
         <ul class="profile__list">
           <li><a href="https://www.linkedin.com/in/tomas-aparicio/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <!-- Mismo formato: <a class="js-mail js-mail-text" data-u="usuario" data-d="dominio" href="#"></a> -->
           <li><span class="profile__pending">Gmail · pendiente</span></li>
+          <!-- Mismo formato: <a class="js-tel js-tel-text" data-cc="54" data-a="XXX" data-b="XXX" data-c="XXXX" href="#"></a> -->
           <li><span class="profile__pending">Número · pendiente</span></li>
           <li><a href="https://tomilomi.github.io/" target="_blank" rel="noopener noreferrer">Portfolio</a></li>
         </ul>
@@ -266,7 +271,9 @@
         <p class="label">Contacto</p>
         <ul class="profile__list">
           <li><span class="profile__pending">LinkedIn · pendiente</span></li>
+          <!-- Mismo formato: <a class="js-mail js-mail-text" data-u="usuario" data-d="dominio" href="#"></a> -->
           <li><span class="profile__pending">Gmail · pendiente</span></li>
+          <!-- Mismo formato: <a class="js-tel js-tel-text" data-cc="54" data-a="XXX" data-b="XXX" data-c="XXXX" href="#"></a> -->
           <li><span class="profile__pending">Número · pendiente</span></li>
           <li><span class="profile__pending">Portfolio · pendiente</span></li>
         </ul>
@@ -280,8 +287,8 @@
 
   <footer class="footer">
     <div class="footer__contact">
-      <a class="footer__mail" href="mailto:contacto@zon.net.ar?subject=Nuevo%20proyecto">contacto@zon.net.ar</a>
-      <button class="footer__copy" type="button" data-copy="contacto@zon.net.ar" aria-label="Copiar el correo de contacto">
+      <a class="footer__mail js-mail js-mail-text" data-u="contacto" data-d="zon.net.ar" data-s="Nuevo proyecto" href="#" aria-label="Correo de contacto"></a>
+      <button class="footer__copy js-copy-mail" type="button" data-u="contacto" data-d="zon.net.ar" aria-label="Copiar el correo de contacto">
         <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
           <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -342,9 +349,29 @@
     });
   });
 
-  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+  function mailOf(el) {
+    return el.getAttribute('data-u') + '@' + el.getAttribute('data-d');
+  }
+  function telOf(el) {
+    return ('+' + el.getAttribute('data-cc') + ' ' + el.getAttribute('data-a') + ' ' + el.getAttribute('data-b') + ' ' + el.getAttribute('data-c')).replace(/\s+/g, ' ').trim();
+  }
+  function telHref(el) {
+    return ('tel:+' + el.getAttribute('data-cc') + el.getAttribute('data-a') + el.getAttribute('data-b') + el.getAttribute('data-c')).replace(/\s+/g, '');
+  }
+  document.querySelectorAll('.js-mail').forEach(function (a) {
+    var addr = mailOf(a);
+    var subject = a.getAttribute('data-s');
+    a.href = 'mailto:' + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
+    if (a.classList.contains('js-mail-text')) a.textContent = addr;
+  });
+  document.querySelectorAll('.js-tel').forEach(function (a) {
+    a.href = telHref(a);
+    if (a.classList.contains('js-tel-text')) a.textContent = telOf(a);
+  });
+
+  document.querySelectorAll('[data-copy], .js-copy-mail').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy');
+      var text = btn.getAttribute('data-copy') || mailOf(btn);
       var status = btn.nextElementSibling;
       var restore;
       var done = function () {
