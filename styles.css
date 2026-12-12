@@ -488,7 +488,7 @@ h1 {
 .profile__list a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   color: var(--fg);
 }
 .profile__list a::after {
@@ -503,6 +503,16 @@ h1 {
   color: var(--accent);
 }
 .profile__list a:hover {
+  color: var(--accent);
+}
+.contact-icon {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  color: var(--muted);
+  transition: color 0.15s ease;
+}
+.profile__list a:hover .contact-icon {
   color: var(--accent);
 }
 .profile__pending {
@@ -663,11 +673,18 @@ h1 {
   gap: 16px 20px;
 }
 .footer__mail {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-size: clamp(1.1rem, 2.6vw, 1.9rem);
   font-weight: 500;
   line-height: 1;
   letter-spacing: -0.02em;
+}
+.footer__mail .contact-icon {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
 }
 .footer__mail:hover {
   color: var(--accent);
