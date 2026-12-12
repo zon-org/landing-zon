@@ -165,40 +165,11 @@ h1 {
   letter-spacing: .01em;
   color: var(--muted);
 }
-
-/* native disclosure for the vision/mission text, no JS needed */
-.disclosure {
-  width: 100%;
-  font-family: var(--mono);
-  font-size: 13px;
-  line-height: 1.7;
-  color: var(--muted);
-}
-.disclosure summary {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  list-style: none;
-  cursor: pointer;
-  font-size: 11px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--fg);
-}
-.disclosure summary::-webkit-details-marker { display: none; }
-.disclosure summary::after { content: "+"; font-size: 14px; color: var(--muted); }
-.disclosure[open] summary::after { content: "−"; color: var(--accent); }
-.disclosure__body {
+.hero__intro {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 0;
-  border-top: 1px solid var(--line);
+  gap: 12px;
 }
-.disclosure__body .label { margin-top: 8px; }
-.disclosure__body p { margin: 0; }
 
 .cta {
   display: inline-flex;
@@ -371,6 +342,93 @@ h1 {
   font-weight: 500;
   letter-spacing: -.01em;
 }
+.member__profile {
+  align-self: flex-start;
+  padding: 0 0 2px;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--fg);
+  cursor: pointer;
+  transition: color .15s linear, border-color .15s linear;
+}
+.member__profile:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- member profile dialog ---------- */
+.profile {
+  width: min(620px, calc(100vw - 32px));
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+}
+.profile::backdrop { background: rgba(0, 0, 0, .7); }
+.profile__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.profile__name {
+  margin: 4px 0 0;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.profile__close {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  font-family: var(--display);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .15s linear, border-color .15s linear;
+}
+.profile__close:hover { color: var(--accent); border-color: var(--accent); }
+.profile__about {
+  max-width: 52ch;
+  margin-bottom: 24px;
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.profile__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.profile__grid section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.profile__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.profile__list a { color: var(--fg); }
+.profile__list a:hover { color: var(--accent); }
+.profile__pending { color: var(--muted); }
 
 /* ---------- folder ---------- */
 .folder {
@@ -492,14 +550,27 @@ h1 {
   color: var(--muted);
 }
 
-.panel__soon {
+.project {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 16px;
+  gap: 14px;
   padding: clamp(24px, 3vw, 48px) var(--pad);
 }
-.panel__soon p {
+.project__name {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+}
+.project__meta {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.project__note {
   max-width: 44ch;
   font-family: var(--mono);
   font-size: 13px;
@@ -586,6 +657,7 @@ h1 {
 
   .footer { grid-template-columns: 1fr; }
   .footer__meta { align-items: flex-start; }
+  .profile__grid { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
