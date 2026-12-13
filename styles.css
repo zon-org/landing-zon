@@ -557,6 +557,10 @@ h1 {
   font-weight: 500;
   letter-spacing: -0.02em;
 }
+/* títulos de sección dentro del modal: mismo tamaño que el título, con aire arriba */
+.profile__name--section {
+  margin: 28px 0 10px;
+}
 .profile__close {
   display: grid;
   place-items: center;

@@ -105,7 +105,7 @@
             </button>
           </li>
           <li class="member">
-            <div class="member__photo" style="background-image: url('https://picsum.photos/seed/zon-lucila/600/750?grayscale')"></div>
+            <div class="member__photo" style="background-image: url('public/assets/lucila-olguin.jpg')"></div>
             <div class="member__info">
               <span class="member__name">Lucila Olguín</span>
               <span class="member__role with-detail-icon"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 17 12-12 3 3L7 20H4v-3Zm9-9 3 3M4 4h5M4 4v5m16 11h-5m5 0v-5"/></svg><span>Diseño industrial y relación con clientes</span></span>
@@ -277,17 +277,14 @@
 
   <dialog class="profile" id="profile-mision" aria-labelledby="profile-mision-title">
     <div class="profile__head">
-      <div>
-        <p class="label">Nosotros</p>
-        <h2 class="profile__name" id="profile-mision-title">Misión y visión</h2>
-      </div>
+      <h2 class="profile__name" id="profile-mision-title">Misión y visión</h2>
       <form method="dialog">
         <button class="profile__close" aria-label="Cerrar misión y visión">×</button>
       </form>
     </div>
-    <p class="label label--strong">Visión</p>
+    <h3 class="profile__name profile__name--section">Visión</h3>
     <p class="profile__about">Valoramos el manejo responsable, seguro y privado de los datos. No compartimos las prácticas predatorias que se han naturalizado en la actualidad.</p>
-    <p class="label label--strong">Misión</p>
+    <h3 class="profile__name profile__name--section">Misión</h3>
     <p class="profile__about">Estamos orientados a solucionar problemas de software desde proyectos pequeños, hasta el desarrollo y mantenimiento de sistemas complejos.</p>
     <p class="profile__about">Estamos a disposición para la participación de otros proyectos, o en brindar soporte en áreas relacionadas si es necesario.</p>
   </dialog>
@@ -393,8 +390,11 @@
     });
   });
   document.querySelectorAll('dialog.profile').forEach(function (dialog) {
+    // el padding del modal también es "dialog": solo cerrar fuera del cuadro
     dialog.addEventListener('click', function (e) {
-      if (e.target === dialog) dialog.close();
+      var r = dialog.getBoundingClientRect();
+      var outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+      if (outside) dialog.close();
     });
   });
 
