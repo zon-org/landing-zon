@@ -66,7 +66,8 @@ export async function onRequestPost({ request, env }) {
       },
       body: JSON.stringify({
         to,
-        from: 'web@zon.net.ar',
+        from: { email: 'noreply@zon.net.ar', name: 'ZON Landing' },
+        replyTo: mail,
         // el mail en el asunto evita que Gmail apile todas las consultas en un hilo
         subject: `Consulta a ZON — ${mail}`,
         text: `Nombre: ${nombre}\nMail: ${mail}\n\n${idea}`,
