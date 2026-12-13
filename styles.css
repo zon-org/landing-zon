@@ -440,8 +440,9 @@ h1 {
   line-height: 1.8;
   color: var(--muted);
 }
-/* "Misión y visión" reusa el CTA del hero, pero es un <button> y no debe estirarse */
-.bento__copy .cta {
+/* "Misión y visión" reusa el CTA del hero, pero es un <button> y no debe estirarse;
+   :where() mantiene la especificidad baja para que .cta:hover siga ganando */
+:where(.bento__copy) .cta {
   align-self: flex-start;
   background: none;
   color: var(--fg);
