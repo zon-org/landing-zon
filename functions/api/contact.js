@@ -1,7 +1,8 @@
 // POST /api/contact — manda el formulario por Cloudflare Email Service (REST API).
 // Pages no soporta el binding send_email; el REST funciona con un token.
 // Variables del proyecto en Pages: CF_ACCOUNT_ID y CF_EMAIL_TOKEN (secrets).
-// Opcional: CONTACT_TO para cambiar el destinatario (default contacto@zon.net.ar).
+// CONTACT_TO: destinatarios separados por coma; default mateodellungo@gmail.com.
+// Todos tienen que ser destination addresses verificadas en la cuenta (plan Free).
 // shortcut: sin Reply-To (no está confirmado el nombre del campo en el REST); el mail
 // del remitente va en el asunto y en el cuerpo, alcanza para responder a mano.
 const MIN_WORDS = 10;
@@ -25,9 +26,13 @@ export async function onRequestPost({ request, env }) {
   // honeypot: un bot completa el campo oculto; respondemos 200 pero no mandamos nada
   if (data?.website) return json({ ok: true });
 
+  const nombre = String(data?.nombre ?? '').trim();
   const mail = String(data?.mail ?? '').trim();
   const idea = String(data?.idea ?? '').trim();
 
+  if (!nombre || nombre.length > 100) {
+    return json({ error: 'Falta el nombre' }, 400);
+  }
   if (mail.length > 200 || !EMAIL.test(mail)) {
     return json({ error: 'Mail inválido' }, 400);
   }
@@ -45,6 +50,12 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'Error enviando el correo' }, 500);
   }
 
+  // CONTACT_TO acepta una lista separada por comas; default a la casilla de Mateo
+  const to = (env.CONTACT_TO || 'mateodellungo@gmail.com')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
   const res = await fetch(
     `https://api.cloudflare.com/client/v4/accounts/${account}/email/sending/send`,
     {
@@ -54,10 +65,11 @@ export async function onRequestPost({ request, env }) {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
-        to: env.CONTACT_TO || 'contacto@zon.net.ar',
+        to,
         from: 'web@zon.net.ar',
-        subject: `Nuevo contacto de ${mail}`,
-        text: `Mail: ${mail}\n\n${idea}`,
+        // el mail en el asunto evita que Gmail apile todas las consultas en un hilo
+        subject: `Consulta a ZON — ${mail}`,
+        text: `Nombre: ${nombre}\nMail: ${mail}\n\n${idea}`,
       }),
     },
   );

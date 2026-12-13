@@ -298,6 +298,11 @@
     </div>
     <form class="drawer__form js-contact" action="/api/contact" method="post" data-u="contacto" data-d="zon.net.ar" data-min-words="10" novalidate>
       <div class="field">
+        <label class="label" for="contacto-nombre">Nombre</label>
+        <input class="field__input" id="contacto-nombre" type="text" name="nombre" autocomplete="name" placeholder="Tu nombre" required aria-describedby="contacto-nombre-error">
+        <span class="field__error" id="contacto-nombre-error" aria-live="polite"></span>
+      </div>
+      <div class="field">
         <label class="label" for="contacto-mail">Mail</label>
         <input class="field__input" id="contacto-mail" type="email" name="mail" autocomplete="email" placeholder="vos@ejemplo.com" required aria-describedby="contacto-mail-error">
         <span class="field__error" id="contacto-mail-error" aria-live="polite"></span>
@@ -481,9 +486,11 @@
 
   // el formulario no tiene backend: valida los datos y arma un mailto
   document.querySelectorAll('.js-contact').forEach(function (form) {
+    var nombre = form.elements.nombre;
     var mail = form.elements.mail;
     var idea = form.elements.idea;
     var minWords = Number(form.getAttribute('data-min-words')) || 10;
+    var nombreError = form.querySelector('#contacto-nombre-error');
     var mailError = form.querySelector('#contacto-mail-error');
     var ideaError = form.querySelector('#contacto-idea-error');
     var count = form.querySelector('#contacto-idea-count');
@@ -506,6 +513,10 @@
       count.textContent = n + ' / ' + minWords + ' palabras';
       count.classList.toggle('is-ok', n >= minWords);
     }
+    function checkNombre() {
+      if (!nombre.value.trim()) return setError(nombre, nombreError, '¿Cómo te llamás?');
+      return setError(nombre, nombreError, '');
+    }
     function checkMail() {
       var v = mail.value.trim();
       if (!v) return setError(mail, mailError, 'Escribí tu mail.');
@@ -524,12 +535,18 @@
     }
 
     // mientras escribe no se reta: el error aparece al salir del campo o al enviar
+    nombre.addEventListener('input', function () {
+      if (submitted) checkNombre();
+    });
     mail.addEventListener('input', function () {
       if (submitted) checkMail();
     });
     idea.addEventListener('input', function () {
       updateCount();
       if (submitted) checkIdea();
+    });
+    nombre.addEventListener('blur', function () {
+      if (submitted || nombre.value.trim()) checkNombre();
     });
     mail.addEventListener('blur', function () {
       if (submitted || mail.value.trim()) checkMail();
@@ -539,10 +556,11 @@
     });
 
     function mailtoHref() {
-      var body = 'Mail: ' + mail.value.trim() + '\n\n' + idea.value.trim();
-      return 'mailto:' + mailOf(form) + '?subject=' + encodeURIComponent('Nuevo proyecto') + '&body=' + encodeURIComponent(body);
+      var body = 'Nombre: ' + nombre.value.trim() + '\nMail: ' + mail.value.trim() + '\n\n' + idea.value.trim();
+      return 'mailto:' + mailOf(form) + '?subject=' + encodeURIComponent('Consulta a ZON') + '&body=' + encodeURIComponent(body);
     }
     function clearErrors() {
+      setError(nombre, nombreError, '');
       setError(mail, mailError, '');
       setError(idea, ideaError, '');
       submitted = false;
@@ -556,10 +574,11 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       submitted = true;
+      var nombreOk = checkNombre();
       var mailOk = checkMail();
       var ideaOk = checkIdea();
-      if (!mailOk || !ideaOk) {
-        (!mailOk ? mail : idea).focus();
+      if (!nombreOk || !mailOk || !ideaOk) {
+        (!nombreOk ? nombre : !mailOk ? mail : idea).focus();
         return;
       }
       if (button.disabled) return;
@@ -571,6 +590,7 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          nombre: nombre.value.trim(),
           mail: mail.value.trim(),
           idea: idea.value.trim(),
           website: form.elements.website.value
