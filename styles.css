@@ -41,6 +41,21 @@
   color-scheme: light;
 }
 
+/* transición al cambiar de tema: la clase la agrega el botón solo durante el cambio */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-fade,
+  html.theme-fade *,
+  html.theme-fade *::before,
+  html.theme-fade *::after {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      fill 0.3s ease,
+      stroke 0.3s ease !important;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -149,21 +164,15 @@ p {
   padding-block: 8px;
 }
 
-.masthead__contact {
-  font-family: var(--mono);
-  font-size: 13px;
-}
-
 .theme-toggle {
-  padding: 7px 10px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   background: none;
   border: 1px solid var(--line);
   color: var(--muted);
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
   cursor: pointer;
   transition:
     color 0.15s linear,
@@ -172,6 +181,25 @@ p {
 .theme-toggle:hover {
   color: var(--fg);
   border-color: var(--fg);
+}
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle .icon-moon {
+  display: none;
+}
+:root[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+:root[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
 }
 
 .brand {
@@ -642,6 +670,9 @@ h1 {
 
 /* ---------- services ---------- */
 .services {
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-content: stretch;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -651,6 +682,7 @@ h1 {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 6px 16px;
   align-items: baseline;
+  align-content: center;
   padding: 18px 20px;
 }
 .service + .service {
@@ -663,8 +695,8 @@ h1 {
 }
 .service__note {
   font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.7;
   color: var(--muted);
 }
 
@@ -830,6 +862,11 @@ h1 {
   }
   .bento__guide {
     display: none;
+  }
+  /* one narrow column for the copy: the service name goes above its note */
+  .service {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }
 
