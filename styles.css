@@ -4,6 +4,7 @@
   --fg: #fff;
   --muted: #a0a0a0;
   --line: #333;
+  --error: #ff7a7a;
   /* one token drives every accent on the page */
   --accent: #00e5a4;
   --surface: #0a0a0a;
@@ -31,6 +32,7 @@
   --fg: #163633;
   --muted: #405953;
   --line: #cadcd6;
+  --error: #b3261e;
   --accent: #13705a;
   --surface: #e8f1ed;
   --folder: var(--accent);
@@ -542,11 +544,30 @@ h1 {
     opacity: 0;
   }
 }
+.profile.is-closing::backdrop,
+.drawer.is-closing::backdrop {
+  animation: backdrop-out 0.22s ease forwards;
+}
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
 .profile[open] {
   animation: profile-in 0.22s ease;
 }
 @keyframes profile-in {
   from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+/* salida: la misma animación al revés, antes de que el dialog se cierre */
+.profile.is-closing {
+  animation: profile-out 0.22s ease forwards;
+}
+@keyframes profile-out {
+  to {
     opacity: 0;
     transform: translateY(10px) scale(0.985);
   }
@@ -937,6 +958,15 @@ h1 {
     transform: translateX(28px);
   }
 }
+.drawer.is-closing {
+  animation: drawer-out 0.22s ease forwards;
+}
+@keyframes drawer-out {
+  to {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
 .drawer__head {
   display: flex;
   justify-content: space-between;
@@ -970,7 +1000,29 @@ h1 {
 }
 .field__input--area {
   min-height: 132px;
-  resize: vertical;
+  resize: none;
+}
+.field__input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.field__count,
+.field__error {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.field__count {
+  color: var(--muted);
+}
+.field__count.is-ok {
+  color: var(--accent);
+}
+.field__error {
+  color: var(--error);
+}
+/* un error vacío no debe dejar un hueco en el gap del field */
+.field__error:empty {
+  display: none;
 }
 .drawer__form .cta {
   align-self: flex-start;

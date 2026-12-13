@@ -296,15 +296,18 @@
         <button class="profile__close" aria-label="Cerrar el formulario">×</button>
       </form>
     </div>
-    <form class="drawer__form js-contact" data-u="contacto" data-d="zon.net.ar">
-      <label class="field">
-        <span class="label">Mail</span>
-        <input class="field__input" type="email" name="mail" autocomplete="email" placeholder="vos@ejemplo.com" required>
-      </label>
-      <label class="field">
-        <span class="label">Contanos tu idea o problema</span>
-        <textarea class="field__input field__input--area" name="idea" rows="6" placeholder="Qué necesitás construir, qué problema tenés, con quién trabajás hoy." required></textarea>
-      </label>
+    <form class="drawer__form js-contact" data-u="contacto" data-d="zon.net.ar" data-min-words="10" novalidate>
+      <div class="field">
+        <label class="label" for="contacto-mail">Mail</label>
+        <input class="field__input" id="contacto-mail" type="email" name="mail" autocomplete="email" placeholder="vos@ejemplo.com" required aria-describedby="contacto-mail-error">
+        <span class="field__error" id="contacto-mail-error" aria-live="polite"></span>
+      </div>
+      <div class="field">
+        <label class="label" for="contacto-idea">Contanos tu idea o problema</label>
+        <textarea class="field__input field__input--area" id="contacto-idea" name="idea" rows="6" placeholder="Qué necesitás construir, qué problema tenés, con quién trabajás hoy." required aria-describedby="contacto-idea-count contacto-idea-error"></textarea>
+        <span class="field__count" id="contacto-idea-count">0 / 10 palabras</span>
+        <span class="field__error" id="contacto-idea-error" aria-live="polite"></span>
+      </div>
       <button class="cta" type="submit">Enviar <span aria-hidden="true">→</span></button>
       <p class="drawer__hint">Se abre tu cliente de correo con el mensaje listo para enviar.</p>
     </form>
@@ -410,6 +413,19 @@
       if (dialog) dialog.showModal();
     });
   });
+
+  // los modales y el panel se cierran con la animación inversa a la de apertura
+  function closeDialog(dialog) {
+    if (!dialog.open || dialog.classList.contains('is-closing')) return;
+    dialog.classList.add('is-closing');
+    var finish = function () {
+      dialog.classList.remove('is-closing');
+      dialog.close();
+    };
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
+    else setTimeout(finish, 220);
+  }
+
   document.querySelectorAll('dialog.profile, dialog.drawer').forEach(function (dialog) {
     // el padding del modal también es "dialog": solo cerrar fuera del cuadro.
     // El click de teclado (Enter/Espacio) llega con coordenadas 0,0 y target en
@@ -418,7 +434,19 @@
       if (e.target !== dialog) return;
       var r = dialog.getBoundingClientRect();
       var outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      if (outside) dialog.close();
+      if (outside) closeDialog(dialog);
+    });
+    // la × usa <form method="dialog">, que cierra al instante: se intercepta
+    dialog.querySelectorAll('form[method="dialog"]').forEach(function (f) {
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        closeDialog(dialog);
+      });
+    });
+    // Escape también pasa por la animación
+    dialog.addEventListener('cancel', function (e) {
+      e.preventDefault();
+      closeDialog(dialog);
     });
   });
 
@@ -446,14 +474,78 @@
     else if (a.classList.contains('js-tel-text')) a.textContent = telOf(a);
   });
 
-  // el formulario no tiene backend: arma un mailto con el mail y el mensaje
+  // el formulario no tiene backend: valida los datos y arma un mailto
   document.querySelectorAll('.js-contact').forEach(function (form) {
+    var mail = form.elements.mail;
+    var idea = form.elements.idea;
+    var minWords = Number(form.getAttribute('data-min-words')) || 10;
+    var mailError = form.querySelector('#contacto-mail-error');
+    var ideaError = form.querySelector('#contacto-idea-error');
+    var count = form.querySelector('#contacto-idea-count');
+    var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var submitted = false;
+
+    function wordsOf(text) {
+      var t = text.trim();
+      return t ? t.split(/\s+/).length : 0;
+    }
+    function setError(input, slot, message) {
+      slot.textContent = message || '';
+      input.setAttribute('aria-invalid', message ? 'true' : 'false');
+      return !message;
+    }
+    function updateCount() {
+      var n = wordsOf(idea.value);
+      count.textContent = n + ' / ' + minWords + ' palabras';
+      count.classList.toggle('is-ok', n >= minWords);
+    }
+    function checkMail() {
+      var v = mail.value.trim();
+      if (!v) return setError(mail, mailError, 'Escribí tu mail.');
+      if (!EMAIL.test(v)) return setError(mail, mailError, 'Ese mail no parece válido.');
+      return setError(mail, mailError, '');
+    }
+    function checkIdea() {
+      var n = wordsOf(idea.value);
+      updateCount();
+      if (!n) return setError(idea, ideaError, 'Contanos qué necesitás.');
+      if (n < minWords) {
+        var falta = minWords - n;
+        return setError(idea, ideaError, 'Sumá ' + falta + (falta === 1 ? ' palabra más' : ' palabras más') + ' para darnos contexto.');
+      }
+      return setError(idea, ideaError, '');
+    }
+
+    // mientras escribe no se reta: el error aparece al salir del campo o al enviar
+    mail.addEventListener('input', function () {
+      if (submitted) checkMail();
+    });
+    idea.addEventListener('input', function () {
+      updateCount();
+      if (submitted) checkIdea();
+    });
+    mail.addEventListener('blur', function () {
+      if (submitted || mail.value.trim()) checkMail();
+    });
+    idea.addEventListener('blur', function () {
+      if (submitted || idea.value.trim()) checkIdea();
+    });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var body = 'Mail: ' + form.elements.mail.value.trim() + '\n\n' + form.elements.idea.value.trim();
+      submitted = true;
+      var mailOk = checkMail();
+      var ideaOk = checkIdea();
+      if (!mailOk || !ideaOk) {
+        (!mailOk ? mail : idea).focus();
+        return;
+      }
+      var body = 'Mail: ' + mail.value.trim() + '\n\n' + idea.value.trim();
       window.location.href = 'mailto:' + mailOf(form) + '?subject=' + encodeURIComponent('Nuevo proyecto') + '&body=' + encodeURIComponent(body);
-      form.closest('dialog').close();
+      closeDialog(form.closest('dialog'));
     });
+
+    updateCount();
   });
 
   document.querySelectorAll('[data-copy], .js-copy-mail').forEach(function (btn) {
