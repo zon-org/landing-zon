@@ -4,8 +4,15 @@
   --fg: #fff;
   --muted: #a0a0a0;
   --line: #333;
+  --error: #ff7a7a;
   /* one token drives every accent on the page */
   --accent: #00e5a4;
+  --surface: #0a0a0a;
+  --folder: #2b2b2b;
+  --folder-dark: #1e1e1e;
+  --paper-1: #e6e6e6;
+  --paper-2: #f0f0f0;
+  --paper-3: #fff;
   /* candidates: #00BD5B green · #1D4ED8 blue · #EAB308 yellow · #7C3AED violet */
 
   --display: "Space Grotesk", system-ui, sans-serif;
@@ -17,6 +24,62 @@
   --guide-w: 48px;
 
   color-scheme: dark;
+}
+
+/* paleta clara "menta" adaptada del PR #14 */
+:root[data-theme="light"] {
+  --bg: #f0f8f5;
+  --fg: #163633;
+  --muted: #405953;
+  --line: #cadcd6;
+  --error: #b3261e;
+  --accent: #13705a;
+  --surface: #e8f1ed;
+  --folder: var(--accent);
+  --folder-dark: var(--fg);
+  --paper-1: var(--line);
+  --paper-2: #cdebf6;
+  --paper-3: var(--bg);
+  color-scheme: light;
+}
+
+/* transición al cambiar de tema: la clase la agrega el botón solo durante el cambio */
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-fade,
+  html.theme-fade *,
+  html.theme-fade *::before,
+  html.theme-fade *::after {
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      fill 0.3s ease,
+      stroke 0.3s ease !important;
+  }
+
+  /* barrido radial desde el botón; si el navegador no soporta View Transitions
+     se usa la transición de color de arriba */
+  ::view-transition-group(root),
+  ::view-transition-old(root) {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    z-index: 1;
+    animation: theme-reveal 0.6s ease-out forwards;
+  }
+  @keyframes theme-reveal {
+    from {
+      clip-path: circle(0% at var(--theme-x, 100%) var(--theme-y, 0%));
+      filter: blur(16px);
+    }
+    70% {
+      filter: blur(3px);
+    }
+    to {
+      clip-path: circle(150% at var(--theme-x, 100%) var(--theme-y, 0%));
+      filter: blur(0);
+    }
+  }
 }
 
 *,
@@ -80,6 +143,7 @@ p {
   font-family: var(--mono);
   font-size: 11px;
   line-height: 1.4;
+  margin: 0;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted);
@@ -89,6 +153,20 @@ p {
 /* two classes beat the `.bento__copy p` color rule on purpose */
 .label.label--strong {
   color: var(--accent);
+}
+
+.text-accent {
+  color: var(--accent);
+}
+
+.with-detail-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.detail-icon {
+  flex: none;
 }
 
 /* ---------- masthead ---------- */
@@ -103,12 +181,58 @@ p {
   padding-inline: var(--pad);
 }
 
-.masthead__meta {
+.masthead__actions {
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(10px, 2vw, 24px);
+  padding-block: 8px;
+}
+
+.masthead__version {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.15s linear,
+    border-color 0.15s linear;
+}
+.theme-toggle:hover {
+  color: var(--fg);
+  border-color: var(--fg);
+}
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle .icon-moon {
+  display: none;
+}
+:root[data-theme="light"] .theme-toggle .icon-sun {
+  display: none;
+}
+:root[data-theme="light"] .theme-toggle .icon-moon {
+  display: block;
 }
 
 .brand {
@@ -125,21 +249,6 @@ p {
   letter-spacing: 0.3em;
   color: var(--muted);
   margin-top: 3px;
-}
-
-.status {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.status__dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 8px;
-  vertical-align: middle;
-  background: var(--accent);
 }
 
 /* ---------- hero ---------- */
@@ -174,11 +283,6 @@ h1 {
   letter-spacing: 0.01em;
   color: var(--muted);
 }
-.hero__intro {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
 
 .cta {
   display: inline-flex;
@@ -198,11 +302,18 @@ h1 {
   background: var(--fg);
   color: var(--bg);
 }
+/* el CTA también es un <button> (abre el panel de contacto) y los botones no
+   heredan color ni fondo; :where() deja que .cta:hover siga ganando */
+:where(button).cta {
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
 
-/* photo slots — background-image keeps a failed request an intentional black cell */
+/* photo slots — background-image keeps a failed request an intentional empty cell */
 .hero__media,
 .member__photo {
-  background-color: #0a0a0a;
+  background-color: var(--surface);
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
@@ -262,6 +373,8 @@ h1 {
   flex-wrap: wrap;
   gap: 8px;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .tag {
   border: 1px solid var(--line);
@@ -336,6 +449,14 @@ h1 {
   line-height: 1.8;
   color: var(--muted);
 }
+/* "Misión y visión" reusa el CTA del hero, pero es un <button> y no debe estirarse;
+   :where() mantiene la especificidad baja para que .cta:hover siga ganando */
+:where(.bento__copy) .cta {
+  align-self: flex-start;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
 
 .bento__guide {
   display: flex;
@@ -377,6 +498,10 @@ h1 {
 .member__photo {
   aspect-ratio: 4 / 5;
 }
+.member__photo--tomas {
+  background-size: 145% auto;
+  background-position: center 10%;
+}
 .member__info {
   display: flex;
   flex-direction: column;
@@ -392,7 +517,14 @@ h1 {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent);
+}
+.member__role.with-detail-icon {
+  align-items: flex-start;
+  min-width: 0;
+}
+.member__role .detail-icon {
+  margin-block-start: 0.08em;
 }
 
 /* ---------- member profile dialog ---------- */
@@ -412,11 +544,30 @@ h1 {
     opacity: 0;
   }
 }
+.profile.is-closing::backdrop,
+.drawer.is-closing::backdrop {
+  animation: backdrop-out 0.22s ease forwards;
+}
+@keyframes backdrop-out {
+  to {
+    opacity: 0;
+  }
+}
 .profile[open] {
   animation: profile-in 0.22s ease;
 }
 @keyframes profile-in {
   from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+/* salida: la misma animación al revés, antes de que el dialog se cierre */
+.profile.is-closing {
+  animation: profile-out 0.22s ease forwards;
+}
+@keyframes profile-out {
+  to {
     opacity: 0;
     transform: translateY(10px) scale(0.985);
   }
@@ -433,6 +584,20 @@ h1 {
   font-size: clamp(1.4rem, 2.4vw, 2rem);
   font-weight: 500;
   letter-spacing: -0.02em;
+}
+/* títulos de sección dentro del modal: mismo tamaño que el título, con aire arriba */
+.profile__name--section {
+  margin: 28px 0 10px;
+}
+/* cabecera sin título: la × va en la esquina y no gasta una fila */
+.profile__head--actions {
+  position: absolute;
+  top: clamp(16px, 2.4vw, 26px);
+  right: clamp(16px, 2.4vw, 26px);
+  margin: 0;
+}
+.profile__head--actions + .profile__name--section {
+  margin-top: 0;
 }
 .profile__close {
   display: grid;
@@ -505,24 +670,12 @@ h1 {
 .profile__list a:hover {
   color: var(--accent);
 }
-.contact-icon {
-  width: 14px;
-  height: 14px;
-  flex: 0 0 14px;
-  color: var(--muted);
-  transition: color 0.15s ease;
-}
-.profile__list a:hover .contact-icon {
+.profile__list a:hover .detail-icon {
   color: var(--accent);
-}
-.profile__pending {
-  color: var(--muted);
 }
 
 /* ---------- folder ---------- */
 .folder {
-  --folder: #2b2b2b;
-  --folder-dark: #1e1e1e;
   display: block;
   position: relative;
   width: 100%;
@@ -561,19 +714,19 @@ h1 {
   width: 70%;
   height: 80%;
   transform: translate(-50%, 10%);
-  background: #e6e6e6;
+  background: var(--paper-1);
   border-radius: 5px;
   transition: transform 0.3s ease-in-out;
 }
 .paper:nth-child(2) {
   width: 80%;
   height: 70%;
-  background: #f0f0f0;
+  background: var(--paper-2);
 }
 .paper:nth-child(3) {
   width: 90%;
   height: 60%;
-  background: #fff;
+  background: var(--paper-3);
 }
 .folder__front {
   position: absolute;
@@ -598,25 +751,23 @@ h1 {
 
 /* ---------- services ---------- */
 .services {
+  display: grid;
+  grid-auto-rows: 1fr;
+  align-content: stretch;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .service {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 6px 16px;
   align-items: baseline;
+  align-content: center;
   padding: 18px 20px;
 }
 .service + .service {
   border-top: 1px solid var(--line);
-}
-.service__num {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  color: var(--muted);
 }
 .service__name {
   font-size: clamp(1rem, 1.6vw, 1.25rem);
@@ -625,8 +776,8 @@ h1 {
 }
 .service__note {
   font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 14px;
+  line-height: 1.7;
   color: var(--muted);
 }
 
@@ -657,6 +808,29 @@ h1 {
   line-height: 1.8;
   color: var(--muted);
 }
+.project__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  border: 1px solid var(--line);
+  padding: 4px 8px;
+  font: 12px var(--mono);
+  color: var(--accent);
+}
+.project__status::before {
+  content: "";
+  inline-size: 6px;
+  block-size: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.project__link {
+  align-self: flex-start;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 
 /* ---------- footer ---------- */
 .footer {
@@ -665,6 +839,11 @@ h1 {
   gap: 16px 24px;
   align-items: end;
   padding: clamp(16px, 2.2vw, 28px) var(--pad);
+}
+.footer__contact-section {
+  display: grid;
+  gap: 16px;
+  scroll-margin-block-start: var(--pad);
 }
 .footer__contact {
   display: flex;
@@ -681,10 +860,9 @@ h1 {
   line-height: 1;
   letter-spacing: -0.02em;
 }
-.footer__mail .contact-icon {
+.footer__mail .detail-icon {
   width: 20px;
   height: 20px;
-  flex: 0 0 20px;
 }
 .footer__mail:hover {
   color: var(--accent);
@@ -753,14 +931,146 @@ h1 {
   color: var(--muted);
 }
 
+/* ---------- contact drawer ---------- */
+.drawer {
+  width: min(440px, 100vw);
+  max-width: 100vw;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 0 0 auto;
+  padding: clamp(20px, 3vw, 32px);
+  border: none;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  overflow-y: auto;
+}
+.drawer::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  animation: backdrop-in 0.22s ease;
+}
+.drawer[open] {
+  animation: drawer-in 0.28s ease;
+}
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+.drawer.is-closing {
+  animation: drawer-out 0.22s ease forwards;
+}
+@keyframes drawer-out {
+  to {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+.drawer__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.drawer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field__input {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.field__input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+.field__input--area {
+  min-height: 132px;
+  resize: none;
+}
+.field__input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.field__count,
+.field__error {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.field__count {
+  color: var(--muted);
+}
+.field__count.is-ok {
+  color: var(--accent);
+}
+.field__error {
+  color: var(--error);
+}
+/* un error vacío no debe dejar un hueco en el gap del field */
+.field__error:empty {
+  display: none;
+}
+.drawer__form .cta {
+  align-self: flex-start;
+}
+/* honeypot: fuera del flujo, invisible y sin foco; un bot igual lo completa */
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.drawer__status {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+/* sin mensaje no debe dejar un hueco en el gap del form */
+.drawer__status:empty {
+  display: none;
+}
+.drawer__status a {
+  color: inherit;
+  text-decoration: underline;
+}
+.drawer__status.is-error {
+  color: var(--error);
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1023px) {
   /* the 48px guide column has no job here, and eats 6% of the width */
   .bento {
     grid-template-columns: minmax(200px, 1fr) minmax(0, 1.6fr);
   }
+  /* the team cards need the full width; copy stacks above them */
+  #panel-nosotros .bento {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .bento__guide {
     display: none;
+  }
+  /* one narrow column for the copy: the service name goes above its note */
+  .service {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }
 
@@ -776,6 +1086,17 @@ h1 {
   .bento {
     grid-template-columns: 1fr;
   }
+  .tabs__bar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+  .tab {
+    justify-content: center;
+    padding-inline: 4px;
+    font-size: clamp(0.75rem, 2.8vw, 0.9375rem);
+    letter-spacing: 0.01em;
+  }
   .team-grid {
     grid-template-columns: 1fr;
   }
@@ -784,10 +1105,7 @@ h1 {
   }
 
   .service {
-    grid-template-columns: 32px minmax(0, 1fr);
-  }
-  .service__note {
-    grid-column: 2;
+    grid-template-columns: 1fr;
   }
 
   .footer {
@@ -798,6 +1116,25 @@ h1 {
   }
   .profile__grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 639px) {
+  .member {
+    display: grid;
+    grid-template-columns: clamp(92px, 28vw, 152px) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(12px, 4vw, 24px);
+    row-gap: 16px;
+  }
+  .member__photo {
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+  .member .folder {
+    grid-column: 2;
+    width: 56px;
+    align-self: start;
   }
 }
 
