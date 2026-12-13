@@ -440,6 +440,13 @@ h1 {
   line-height: 1.8;
   color: var(--muted);
 }
+/* "Misión y visión" reusa el CTA del hero, pero es un <button> y no debe estirarse */
+.bento__copy .cta {
+  align-self: flex-start;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
 
 .bento__guide {
   display: flex;
