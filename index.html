@@ -568,7 +568,7 @@
     }
     function clearStatus() {
       status.textContent = '';
-      status.classList.remove('is-error');
+      status.classList.remove('is-error', 'is-success');
     }
 
     form.addEventListener('submit', function (e) {
@@ -600,6 +600,7 @@
         form.reset();
         clearErrors();
         status.textContent = '¡Listo! Recibimos tu mensaje y te respondemos a la brevedad.';
+        status.classList.add('is-success');
       }).catch(function () {
         // si falla no se pierde nada: los campos quedan como estaban
         status.textContent = 'No pudimos enviarlo. ';
