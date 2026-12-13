@@ -1027,11 +1027,31 @@ h1 {
 .drawer__form .cta {
   align-self: flex-start;
 }
-.drawer__hint {
+/* honeypot: fuera del flujo, invisible y sin foco; un bot igual lo completa */
+.honeypot {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.drawer__status {
   font-family: var(--mono);
   font-size: 11px;
   line-height: 1.6;
   color: var(--muted);
+}
+/* sin mensaje no debe dejar un hueco en el gap del form */
+.drawer__status:empty {
+  display: none;
+}
+.drawer__status a {
+  color: inherit;
+  text-decoration: underline;
+}
+.drawer__status.is-error {
+  color: var(--error);
 }
 
 /* ---------- responsive ---------- */

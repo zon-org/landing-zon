@@ -288,7 +288,7 @@
     <p class="profile__about">Estamos a disposición para la participación de otros proyectos, o en brindar soporte en áreas relacionadas si es necesario.</p>
   </dialog>
 
-  <!-- panel de contacto: formulario lateral que arma un mailto con los datos -->
+  <!-- panel de contacto: formulario lateral que manda los datos a /api/contact -->
   <dialog class="drawer" id="contacto-panel" aria-labelledby="contacto-panel-titulo">
     <div class="drawer__head">
       <h2 class="profile__name" id="contacto-panel-titulo">Hablemos</h2>
@@ -296,7 +296,7 @@
         <button class="profile__close" aria-label="Cerrar el formulario">×</button>
       </form>
     </div>
-    <form class="drawer__form js-contact" data-u="contacto" data-d="zon.net.ar" data-min-words="10" novalidate>
+    <form class="drawer__form js-contact" action="/api/contact" method="post" data-u="contacto" data-d="zon.net.ar" data-min-words="10" novalidate>
       <div class="field">
         <label class="label" for="contacto-mail">Mail</label>
         <input class="field__input" id="contacto-mail" type="email" name="mail" autocomplete="email" placeholder="vos@ejemplo.com" required aria-describedby="contacto-mail-error">
@@ -308,8 +308,13 @@
         <span class="field__count" id="contacto-idea-count">0 / 10 palabras</span>
         <span class="field__error" id="contacto-idea-error" aria-live="polite"></span>
       </div>
+      <!-- honeypot: invisible para personas; si un bot lo completa, el endpoint descarta el envío -->
+      <div class="honeypot" aria-hidden="true">
+        <label for="contacto-website">No completar este campo</label>
+        <input id="contacto-website" type="text" name="website" tabindex="-1" autocomplete="off">
+      </div>
       <button class="cta" type="submit">Enviar <span aria-hidden="true">→</span></button>
-      <p class="drawer__hint">Se abre tu cliente de correo con el mensaje listo para enviar.</p>
+      <p class="drawer__status" role="status" aria-live="polite"></p>
     </form>
   </dialog>
 
@@ -483,6 +488,8 @@
     var ideaError = form.querySelector('#contacto-idea-error');
     var count = form.querySelector('#contacto-idea-count');
     var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    var status = form.querySelector('.drawer__status');
+    var button = form.querySelector('button[type="submit"]');
     var submitted = false;
 
     function wordsOf(text) {
@@ -531,6 +538,21 @@
       if (submitted || idea.value.trim()) checkIdea();
     });
 
+    function mailtoHref() {
+      var body = 'Mail: ' + mail.value.trim() + '\n\n' + idea.value.trim();
+      return 'mailto:' + mailOf(form) + '?subject=' + encodeURIComponent('Nuevo proyecto') + '&body=' + encodeURIComponent(body);
+    }
+    function clearErrors() {
+      setError(mail, mailError, '');
+      setError(idea, ideaError, '');
+      submitted = false;
+      updateCount();
+    }
+    function clearStatus() {
+      status.textContent = '';
+      status.classList.remove('is-error');
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       submitted = true;
@@ -540,9 +562,37 @@
         (!mailOk ? mail : idea).focus();
         return;
       }
-      var body = 'Mail: ' + mail.value.trim() + '\n\n' + idea.value.trim();
-      window.location.href = 'mailto:' + mailOf(form) + '?subject=' + encodeURIComponent('Nuevo proyecto') + '&body=' + encodeURIComponent(body);
-      closeDialog(form.closest('dialog'));
+      if (button.disabled) return;
+      button.disabled = true;
+      button.textContent = 'Enviando…';
+      clearStatus();
+
+      fetch(form.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          mail: mail.value.trim(),
+          idea: idea.value.trim(),
+          website: form.elements.website.value
+        })
+      }).then(function (res) {
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        clearErrors();
+        status.textContent = '¡Listo! Recibimos tu mensaje y te respondemos a la brevedad.';
+      }).catch(function () {
+        // si falla no se pierde nada: los campos quedan como estaban
+        status.textContent = 'No pudimos enviarlo. ';
+        status.classList.add('is-error');
+        var a = document.createElement('a');
+        a.href = mailtoHref();
+        a.textContent = 'Mandalo desde tu correo';
+        status.appendChild(a);
+        status.appendChild(document.createTextNode('.'));
+      }).then(function () {
+        button.disabled = false;
+        button.innerHTML = 'Enviar <span aria-hidden="true">→</span>';
+      });
     });
 
     updateCount();
