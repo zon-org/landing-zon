@@ -561,6 +561,16 @@ h1 {
 .profile__name--section {
   margin: 28px 0 10px;
 }
+/* cabecera sin título: la × va en la esquina y no gasta una fila */
+.profile__head--actions {
+  position: absolute;
+  top: clamp(16px, 2.4vw, 26px);
+  right: clamp(16px, 2.4vw, 26px);
+  margin: 0;
+}
+.profile__head--actions + .profile__name--section {
+  margin-top: 0;
+}
 .profile__close {
   display: grid;
   place-items: center;
