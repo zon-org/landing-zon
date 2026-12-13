@@ -1,665 +1,1296 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ZON - Software</title>
-  <meta name="description" content="Consultoría, diseño y desarrollo de software. Te ayudamos a definir qué construir, crear un producto digital o mejorar el software que ya usás.">
-  <meta name="theme-color" content="#000000">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="ZON - Software">
-  <meta property="og:description" content="Consultoría, diseño y desarrollo de software. Te ayudamos a definir qué construir, crear un producto digital o mejorar el software que ya usás.">
-  <script>
-    // El tema se aplica antes del primer pintado para evitar el destello al recargar.
-    try {
-      if (localStorage.getItem('zon-theme') === 'light') {
-        document.documentElement.dataset.theme = 'light';
-        document.querySelector('meta[name="theme-color"]').content = '#f0f8f5';
-      }
-    } catch (error) {}
-  </script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='16' y='23' font-family='monospace' font-size='17' fill='%23fff' text-anchor='middle'>Z</text></svg>">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-<div class="page">
-
-  <header class="masthead">
-    <div class="brand">
-      <span class="brand__mark">ZON</span>
-      <span class="brand__sub">SOFTWARE</span>
-    </div>
-    <div class="masthead__actions">
-      <span class="masthead__version">v1.0.0</span>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" aria-label="Tema claro" hidden>
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
-      </button>
-    </div>
-  </header>
-
-  <main>
-
-    <section class="hero">
-      <div class="hero__copy">
-        <h1>Consultoría, diseño y <span class="text-accent">desarrollo de software</span></h1>
-        <p class="hero__note">Te ayudamos a decidir qué construir, crear un producto digital o mejorar el software que ya usás.</p>
-        <button class="cta" type="button" data-dialog="contacto-panel">Hablemos de tu proyecto <span aria-hidden="true">→</span></button>
-      </div>
-      <!-- photo slot: swap the background-image in styles.css for real photography -->
-      <div class="hero__media"></div>
-    </section>
-
-    <section class="tabs" aria-label="Secciones del sitio">
-      <div class="tabs__bar" role="tablist" aria-label="Secciones del sitio">
-        <button class="tab is-active" type="button" role="tab" id="tab-nosotros" aria-controls="panel-nosotros" aria-selected="true">Nosotros</button>
-        <button class="tab" type="button" role="tab" id="tab-servicios" aria-controls="panel-servicios" aria-selected="false" tabindex="-1">Servicios</button>
-        <button class="tab" type="button" role="tab" id="tab-proyectos" aria-controls="panel-proyectos" aria-selected="false" tabindex="-1">Proyectos</button>
-      </div>
-    </section>
-
-    <div class="panels">
-    <section class="panel" id="panel-nosotros" role="tabpanel" aria-labelledby="tab-nosotros" tabindex="0">
-      <section class="bento">
-        <div class="bento__copy">
-          <p>Somos ZON, un <strong class="text-accent">equipo de tres personas</strong> que combina consultoría, diseño y desarrollo de software.</p>
-          <p>Trabajamos juntos desde la primera conversación. Escuchamos lo que necesitás, evaluamos las opciones y, si el proyecto requiere construir o mejorar software, el mismo equipo se encarga de hacerlo.</p>
-          <p>Nos interesa aplicar la tecnología a <strong class="text-accent">desafíos ambientales y de sostenibilidad</strong>.</p>
-          <button class="cta" type="button" data-dialog="profile-mision">Misión y visión</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZON - Software</title>
+    <meta
+      name="description"
+      content="Consultoría, diseño y desarrollo de software. Te ayudamos a definir qué construir, crear un producto digital o mejorar el software que ya usás."
+    />
+    <meta name="theme-color" content="#000000" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ZON - Software" />
+    <meta
+      property="og:description"
+      content="Consultoría, diseño y desarrollo de software. Te ayudamos a definir qué construir, crear un producto digital o mejorar el software que ya usás."
+    />
+    <script>
+      // El tema se aplica antes del primer pintado para evitar el destello al recargar.
+      try {
+        if (localStorage.getItem("zon-theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.querySelector('meta[name="theme-color"]').content =
+            "#f0f8f5";
+        }
+      } catch (error) {}
+    </script>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='16' y='23' font-family='monospace' font-size='17' fill='%23fff' text-anchor='middle'>Z</text></svg>"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand__mark">ZON</span>
+          <span class="brand__sub">SOFTWARE</span>
         </div>
-        <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
-        <ul class="team-grid">
-          <li class="member">
-            <div class="member__photo" style="background-image: url('public/assets/WhatsApp%20Image%202026-03-21%20at%2017.55.24.jpeg')"></div>
-            <div class="member__info">
-              <span class="member__name">Mateo Del Lungo</span>
-              <span class="member__role with-detail-icon"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Desarrollo y coordinación técnica</span></span>
-            </div>
-            <button class="folder" type="button" data-dialog="profile-mateo" aria-label="Ver la ficha de Mateo Del Lungo">
-              <span class="folder__back">
-                <span class="paper"></span>
-                <span class="paper"></span>
-                <span class="paper"></span>
-                <span class="folder__front"></span>
-                <span class="folder__front right"></span>
-              </span>
+        <div class="masthead__actions">
+          <span class="masthead__version">v1.0.0</span>
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+            aria-label="Tema claro"
+            hidden
+          >
+            <svg
+              class="icon-sun"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"
+              />
+            </svg>
+            <svg
+              class="icon-moon"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero__copy">
+            <h1>
+              Consultoría, diseño y
+              <span class="text-accent">desarrollo de software</span>
+            </h1>
+            <p class="hero__note">
+              Te ayudamos a decidir qué construir, crear un producto digital o
+              mejorar el software que ya usás.
+            </p>
+            <button class="cta" type="button" data-dialog="contacto-panel">
+              Hablemos de tu proyecto <span aria-hidden="true">→</span>
             </button>
-          </li>
-          <li class="member">
-            <div class="member__photo member__photo--tomas" style="background-image: url('public/assets/tomas-aparicio.jpg')"></div>
-            <div class="member__info">
-              <span class="member__name">Tomás Aparicio</span>
-              <span class="member__role with-detail-icon"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/></svg><span>Ingeniería y consultoría</span></span>
-            </div>
-            <button class="folder" type="button" data-dialog="profile-tomas" aria-label="Ver la ficha de Tomás Aparicio">
-              <span class="folder__back">
-                <span class="paper"></span>
-                <span class="paper"></span>
-                <span class="paper"></span>
-                <span class="folder__front"></span>
-                <span class="folder__front right"></span>
-              </span>
+          </div>
+          <!-- photo slot: swap the background-image in styles.css for real photography -->
+          <div class="hero__media"></div>
+        </section>
+
+        <section class="tabs" aria-label="Secciones del sitio">
+          <div
+            class="tabs__bar"
+            role="tablist"
+            aria-label="Secciones del sitio"
+          >
+            <button
+              class="tab is-active"
+              type="button"
+              role="tab"
+              id="tab-nosotros"
+              aria-controls="panel-nosotros"
+              aria-selected="true"
+            >
+              Nosotros
             </button>
-          </li>
-          <li class="member">
-            <div class="member__photo" style="background-image: url('public/assets/lucila-olguin.jpg')"></div>
-            <div class="member__info">
-              <span class="member__name">Lucila Olguín</span>
-              <span class="member__role with-detail-icon"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 17 12-12 3 3L7 20H4v-3Zm9-9 3 3M4 4h5M4 4v5m16 11h-5m5 0v-5"/></svg><span>Diseño industrial y relación con clientes</span></span>
-            </div>
-            <button class="folder" type="button" data-dialog="profile-lucila" aria-label="Ver la ficha de Lucila Olguín">
-              <span class="folder__back">
-                <span class="paper"></span>
-                <span class="paper"></span>
-                <span class="paper"></span>
-                <span class="folder__front"></span>
-                <span class="folder__front right"></span>
-              </span>
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id="tab-servicios"
+              aria-controls="panel-servicios"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Servicios
             </button>
-          </li>
-        </ul>
-      </section>
-    </section>
+            <button
+              class="tab"
+              type="button"
+              role="tab"
+              id="tab-proyectos"
+              aria-controls="panel-proyectos"
+              aria-selected="false"
+              tabindex="-1"
+            >
+              Proyectos
+            </button>
+          </div>
+        </section>
 
-    <section class="panel" id="panel-servicios" role="tabpanel" aria-labelledby="tab-servicios" tabindex="0" hidden>
-      <section class="bento">
-        <div class="bento__copy">
-          <h2 class="label label--strong">Servicios</h2>
-          <p>Podés trabajar con ZON en una etapa puntual o contar con el equipo desde el diagnóstico hasta la puesta en marcha.</p>
+        <div class="panels">
+          <section
+            class="panel"
+            id="panel-nosotros"
+            role="tabpanel"
+            aria-labelledby="tab-nosotros"
+            tabindex="0"
+          >
+            <section class="bento">
+              <div class="bento__copy">
+                <p>
+                  Somos ZON, un
+                  <strong class="text-accent">equipo de tres personas</strong>
+                  que combina consultoría, diseño y desarrollo de software.
+                </p>
+                <p>
+                  Trabajamos juntos desde la primera conversación. Escuchamos lo
+                  que necesitás, evaluamos las opciones y, si el proyecto
+                  requiere construir o mejorar software, el mismo equipo se
+                  encarga de hacerlo.
+                </p>
+                <p>
+                  Nos interesa aplicar la tecnología a
+                  <strong class="text-accent"
+                    >desafíos ambientales y de sostenibilidad</strong
+                  >.
+                </p>
+                <button class="cta" type="button" data-dialog="profile-mision">
+                  Misión y visión
+                </button>
+              </div>
+              <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
+              <ul class="team-grid">
+                <li class="member">
+                  <div
+                    class="member__photo"
+                    style="
+                      background-image: url(&quot;public/assets/WhatsApp%20Image%202026-03-21%20at%2017.55.24.jpeg&quot;);
+                    "
+                  ></div>
+                  <div class="member__info">
+                    <span class="member__name">Mateo Del Lungo</span>
+                    <span class="member__role with-detail-icon"
+                      ><svg
+                        class="detail-icon"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16" /></svg
+                      ><span>Desarrollo y coordinación técnica</span></span
+                    >
+                  </div>
+                  <button
+                    class="folder"
+                    type="button"
+                    data-dialog="profile-mateo"
+                    aria-label="Ver la ficha de Mateo Del Lungo"
+                  >
+                    <span class="folder__back">
+                      <span class="paper"></span>
+                      <span class="paper"></span>
+                      <span class="paper"></span>
+                      <span class="folder__front"></span>
+                      <span class="folder__front right"></span>
+                    </span>
+                  </button>
+                </li>
+                <li class="member">
+                  <div
+                    class="member__photo member__photo--tomas"
+                    style="
+                      background-image: url(&quot;public/assets/tomas-aparicio.jpg&quot;);
+                    "
+                  ></div>
+                  <div class="member__info">
+                    <span class="member__name">Tomás Aparicio</span>
+                    <span class="member__role with-detail-icon"
+                      ><svg
+                        class="detail-icon"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <circle cx="12" cy="12" r="9" />
+                        <path d="m15 9-2 4-4 2 2-4 4-2Z" /></svg
+                      ><span>Ingeniería y consultoría</span></span
+                    >
+                  </div>
+                  <button
+                    class="folder"
+                    type="button"
+                    data-dialog="profile-tomas"
+                    aria-label="Ver la ficha de Tomás Aparicio"
+                  >
+                    <span class="folder__back">
+                      <span class="paper"></span>
+                      <span class="paper"></span>
+                      <span class="paper"></span>
+                      <span class="folder__front"></span>
+                      <span class="folder__front right"></span>
+                    </span>
+                  </button>
+                </li>
+                <li class="member">
+                  <div
+                    class="member__photo"
+                    style="
+                      background-image: url(&quot;public/assets/lucila-olguin.jpg&quot;);
+                    "
+                  ></div>
+                  <div class="member__info">
+                    <span class="member__name">Lucila Olguín</span>
+                    <span class="member__role with-detail-icon"
+                      ><svg
+                        class="detail-icon"
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                        focusable="false"
+                      >
+                        <path
+                          d="m4 17 12-12 3 3L7 20H4v-3Zm9-9 3 3M4 4h5M4 4v5m16 11h-5m5 0v-5"
+                        /></svg
+                      ><span
+                        >Diseño industrial y relación con clientes</span
+                      ></span
+                    >
+                  </div>
+                  <button
+                    class="folder"
+                    type="button"
+                    data-dialog="profile-lucila"
+                    aria-label="Ver la ficha de Lucila Olguín"
+                  >
+                    <span class="folder__back">
+                      <span class="paper"></span>
+                      <span class="paper"></span>
+                      <span class="paper"></span>
+                      <span class="folder__front"></span>
+                      <span class="folder__front right"></span>
+                    </span>
+                  </button>
+                </li>
+              </ul>
+            </section>
+          </section>
+
+          <section
+            class="panel"
+            id="panel-servicios"
+            role="tabpanel"
+            aria-labelledby="tab-servicios"
+            tabindex="0"
+            hidden
+          >
+            <section class="bento">
+              <div class="bento__copy">
+                <h2 class="label label--strong">Servicios</h2>
+                <p>
+                  Podés trabajar con ZON en una etapa puntual o contar con el
+                  equipo desde el diagnóstico hasta la puesta en marcha.
+                </p>
+              </div>
+              <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
+              <ul class="services">
+                <li class="service">
+                  <span class="service__name">Consultoría tecnológica</span>
+                  <span class="service__note"
+                    >Relevamos tu situación y te entregamos un diagnóstico con
+                    próximos pasos. Si lo necesitás, hacemos seguimiento durante
+                    la implementación.</span
+                  >
+                </li>
+                <li class="service">
+                  <span class="service__name">Diseño y desarrollo</span>
+                  <span class="service__note"
+                    >Definimos el alcance, diseñamos la experiencia y
+                    construimos un producto digital a medida.</span
+                  >
+                </li>
+                <li class="service">
+                  <span class="service__name"
+                    >Mejora de sistemas existentes</span
+                  >
+                  <span class="service__note"
+                    >Revisamos el software que ya usás, proponemos mejoras y
+                    desarrollamos las funcionalidades que tu equipo
+                    necesita.</span
+                  >
+                </li>
+                <li class="service">
+                  <span class="service__name"
+                    >Mantenimiento continuo opcional</span
+                  >
+                  <span class="service__note"
+                    >Podés sumar actualizaciones y correcciones periódicas para
+                    mantener el sistema estable y cuidar su rendimiento.</span
+                  >
+                </li>
+              </ul>
+            </section>
+          </section>
+
+          <section
+            class="panel"
+            id="panel-proyectos"
+            role="tabpanel"
+            aria-labelledby="tab-proyectos"
+            tabindex="0"
+            hidden
+          >
+            <section class="bento">
+              <div class="bento__copy">
+                <h2 class="label label--strong">Proyectos</h2>
+                <p>
+                  Nuestro primer caso cruza software y sostenibilidad. Estamos
+                  trabajando para simplificar cómo las organizaciones reúnen
+                  datos y estiman su huella de carbono.
+                </p>
+              </div>
+              <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
+              <div class="project">
+                <p class="project__meta with-detail-icon">
+                  <svg
+                    class="detail-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8"
+                    /></svg
+                  ><span>Proyecto ganador del Córdoba Open Challenge 2026</span>
+                </p>
+                <h2 class="project__name">
+                  ZON — Plataforma de cálculo de huella de carbono
+                </h2>
+                <span class="project__status">En desarrollo</span>
+                <p class="project__note">
+                  Junto al equipo del Instituto de Transformación Energética de
+                  Córdoba (ITEC), diseñamos una solución para digitalizar la
+                  recolección de datos y automatizar parte de la estimación de
+                  la huella de carbono.
+                </p>
+                <p class="project__note">
+                  Las mentorías de profesionales de la red de Acento Global nos
+                  ayudaron a evaluar la viabilidad de la propuesta y definir
+                  cómo llevarla a la práctica.
+                </p>
+                <a
+                  class="project__link"
+                  href="https://cordobaacelera.com.ar/acentoglobal/open-challenge/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Conocé el desafío de Acento Global
+                  <span aria-hidden="true">↗</span></a
+                >
+              </div>
+            </section>
+          </section>
         </div>
-        <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
-        <ul class="services">
-          <li class="service">
-            <span class="service__name">Consultoría tecnológica</span>
-            <span class="service__note">Relevamos tu situación y te entregamos un diagnóstico con próximos pasos. Si lo necesitás, hacemos seguimiento durante la implementación.</span>
-          </li>
-          <li class="service">
-            <span class="service__name">Diseño y desarrollo</span>
-            <span class="service__note">Definimos el alcance, diseñamos la experiencia y construimos un producto digital a medida.</span>
-          </li>
-          <li class="service">
-            <span class="service__name">Mejora de sistemas existentes</span>
-            <span class="service__note">Revisamos el software que ya usás, proponemos mejoras y desarrollamos las funcionalidades que tu equipo necesita.</span>
-          </li>
-          <li class="service">
-            <span class="service__name">Mantenimiento continuo opcional</span>
-            <span class="service__note">Podés sumar actualizaciones y correcciones periódicas para mantener el sistema estable y cuidar su rendimiento.</span>
-          </li>
-        </ul>
-      </section>
-    </section>
+      </main>
 
-    <section class="panel" id="panel-proyectos" role="tabpanel" aria-labelledby="tab-proyectos" tabindex="0" hidden>
-      <section class="bento">
-        <div class="bento__copy">
-          <h2 class="label label--strong">Proyectos</h2>
-          <p>Nuestro primer caso cruza software y sostenibilidad. Estamos trabajando para simplificar cómo las organizaciones reúnen datos y estiman su huella de carbono.</p>
-        </div>
-        <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
-        <div class="project">
-          <p class="project__meta with-detail-icon"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8"/></svg><span>Proyecto ganador del Córdoba Open Challenge 2026</span></p>
-          <h2 class="project__name">ZON — Plataforma de cálculo de huella de carbono</h2>
-          <span class="project__status">En desarrollo</span>
-          <p class="project__note">Junto al equipo del Instituto de Transformación Energética de Córdoba (ITEC), diseñamos una solución para digitalizar la recolección de datos y automatizar parte de la estimación de la huella de carbono.</p>
-          <p class="project__note">Las mentorías de profesionales de la red de Acento Global nos ayudaron a evaluar la viabilidad de la propuesta y definir cómo llevarla a la práctica.</p>
-          <a class="project__link" href="https://cordobaacelera.com.ar/acentoglobal/open-challenge/" target="_blank" rel="noopener noreferrer">Conocé el desafío de Acento Global <span aria-hidden="true">↗</span></a>
-        </div>
-      </section>
-    </section>
-    </div>
-
-  </main>
-
-  <!-- fichas de cada integrante: native dialog, opened by the "Ver ficha" buttons -->
-  <!-- Contacto: se arma por JS desde data-* (no texto plano en HTML) para reducir scrapeo básico.
+      <!-- fichas de cada integrante: native dialog, opened by the "Ver ficha" buttons -->
+      <!-- Contacto: se arma por JS desde data-* (no texto plano en HTML) para reducir scrapeo básico.
        Nota: esto NO bloquea bots que ejecuten JS; solo evita la cosecha directa del HTML estático. -->
-  <dialog class="profile" id="profile-mateo" aria-labelledby="profile-mateo-title">
-    <div class="profile__head">
-      <div>
-        <p class="label">Ficha</p>
-        <h2 class="profile__name" id="profile-mateo-title">Mateo Del Lungo</h2>
-      </div>
-      <form method="dialog">
-        <button class="profile__close" aria-label="Cerrar ficha">×</button>
-      </form>
+      <dialog
+        class="profile"
+        id="profile-mateo"
+        aria-labelledby="profile-mateo-title"
+      >
+        <div class="profile__head">
+          <div>
+            <p class="label">Ficha</p>
+            <h2 class="profile__name" id="profile-mateo-title">
+              Mateo Del Lungo
+            </h2>
+          </div>
+          <form method="dialog">
+            <button class="profile__close" aria-label="Cerrar ficha">×</button>
+          </form>
+        </div>
+        <p class="profile__about">
+          Mateo desarrolla software con foco en backend y coordina cómo trabaja
+          el equipo: desde el relevamiento de requerimientos junto con Tomás
+          hasta la organización de tareas, entornos de desarrollo y entregas.
+        </p>
+        <p class="profile__about">
+          Estudiante avanzado de la Tecnicatura Universitaria Superior en
+          Programación · UTN FRC.
+        </p>
+        <div class="profile__grid">
+          <section>
+            <p class="label">Contacto</p>
+            <ul class="profile__list">
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/mateo-del-lungo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg
+                    class="detail-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="9" cy="8" r="3" />
+                    <path
+                      d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m1 3a4 4 0 0 1 4 4v1"
+                    /></svg
+                  ><span>LinkedIn</span></a
+                >
+              </li>
+              <!-- Formato ofuscado: partir el dato en atributos; JS lo reconstruye al cargar. -->
+              <li>
+                <a
+                  class="js-mail"
+                  data-u="mateodellungo"
+                  data-d="gmail.com"
+                  href="#"
+                  aria-label="Email de Mateo"
+                  ><svg
+                    class="detail-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <path d="m3 7 9 6 9-6" /></svg
+                  ><span class="js-mail-text"></span
+                ></a>
+              </li>
+              <li>
+                <a
+                  class="js-tel"
+                  data-cc="54"
+                  data-a="9 351"
+                  data-b="753"
+                  data-c="6490"
+                  href="#"
+                  aria-label="Teléfono de Mateo"
+                  ><svg
+                    class="detail-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="7" y="3" width="10" height="18" rx="2" />
+                    <path d="M11 17h2" /></svg
+                  ><span class="js-tel-text"></span
+                ></a>
+              </li>
+              <li>
+                <a
+                  href="https://portfolio.mateodellungo.com.ar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg
+                    class="detail-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path d="M8 7V5h8v2M3 12a24 24 0 0 0 18 0m-9 0v2" /></svg
+                  ><span>Portfolio</span></a
+                >
+              </li>
+            </ul>
+          </section>
+          <section class="profile__tools">
+            <p class="label">Herramientas</p>
+            <ul class="tags" role="list">
+              <li class="tag">C#</li>
+              <li class="tag">Java</li>
+              <li class="tag">Kotlin</li>
+              <li class="tag">TypeScript</li>
+              <li class="tag">.NET</li>
+              <li class="tag">Spring Boot</li>
+              <li class="tag">Angular</li>
+              <li class="tag">SQL Server</li>
+              <li class="tag">PostgreSQL</li>
+              <li class="tag">MongoDB</li>
+              <li class="tag">Git</li>
+              <li class="tag">Docker</li>
+              <li class="tag">Playwright</li>
+              <li class="tag">GitHub Actions</li>
+            </ul>
+          </section>
+        </div>
+      </dialog>
+
+      <dialog
+        class="profile"
+        id="profile-tomas"
+        aria-labelledby="profile-tomas-title"
+      >
+        <div class="profile__head">
+          <div>
+            <p class="label">Ficha</p>
+            <h2 class="profile__name" id="profile-tomas-title">
+              Tomás Aparicio
+            </h2>
+          </div>
+          <form method="dialog">
+            <button class="profile__close" aria-label="Cerrar ficha">×</button>
+          </form>
+        </div>
+        <p class="profile__about">
+          Tomás trabaja en ingeniería de software y consultoría tecnológica.
+          Releva requerimientos junto con Mateo, compara alternativas y ayuda a
+          definir el alcance y la arquitectura de cada solución según su
+          viabilidad técnica y económica.
+        </p>
+        <p class="profile__about">
+          Estudiante avanzado de Ingeniería en Sistemas de Información · UTN
+          FRC.
+        </p>
+        <div class="profile__grid">
+          <section>
+            <p class="label">Contacto</p>
+            <ul class="profile__list">
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/tomas-aparicio/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg
+                    class="detail-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <circle cx="9" cy="8" r="3" />
+                    <path
+                      d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m1 3a4 4 0 0 1 4 4v1"
+                    /></svg
+                  ><span>LinkedIn</span></a
+                >
+              </li>
+              <li>
+                <a
+                  href="https://tomilomi.github.io/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ><svg
+                    class="detail-icon"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <rect x="3" y="7" width="18" height="13" rx="2" />
+                    <path d="M8 7V5h8v2M3 12a24 24 0 0 0 18 0m-9 0v2" /></svg
+                  ><span>Portfolio</span></a
+                >
+              </li>
+            </ul>
+          </section>
+          <section class="profile__tools">
+            <p class="label">Herramientas</p>
+            <ul class="tags" role="list">
+              <li class="tag">Java</li>
+              <li class="tag">Python</li>
+              <li class="tag">JavaScript</li>
+              <li class="tag">SQL</li>
+              <li class="tag">Spring Boot</li>
+              <li class="tag">React</li>
+              <li class="tag">PostgreSQL</li>
+              <li class="tag">Git</li>
+              <li class="tag">Docker</li>
+              <li class="tag">Linux</li>
+              <li class="tag">Maven</li>
+              <li class="tag">Excel para análisis cuantitativo</li>
+            </ul>
+          </section>
+        </div>
+      </dialog>
+
+      <dialog
+        class="profile"
+        id="profile-lucila"
+        aria-labelledby="profile-lucila-title"
+      >
+        <div class="profile__head">
+          <div>
+            <p class="label">Ficha</p>
+            <h2 class="profile__name" id="profile-lucila-title">
+              Lucila Olguín
+            </h2>
+          </div>
+          <form method="dialog">
+            <button class="profile__close" aria-label="Cerrar ficha">×</button>
+          </form>
+        </div>
+        <p class="profile__about">
+          Luci acompaña a los clientes durante el proyecto y traduce las
+          decisiones del equipo a un lenguaje claro. Desde el diseño industrial,
+          aporta criterios para aplicar normas y restricciones del proyecto,
+          diseña la experiencia y las interfaces, y ayuda a organizar la
+          documentación que entregamos.
+        </p>
+        <p class="profile__about">Estudiante avanzada de Diseño Industrial.</p>
+      </dialog>
+
+      <dialog class="profile" id="profile-mision" aria-label="Misión y visión">
+        <div class="profile__head profile__head--actions">
+          <form method="dialog">
+            <button class="profile__close" aria-label="Cerrar misión y visión">
+              ×
+            </button>
+          </form>
+        </div>
+        <h2 class="profile__name profile__name--section">Visión</h2>
+        <p class="profile__about">
+          Valoramos el manejo responsable, seguro y privado de los datos. No
+          compartimos las prácticas predatorias que se han naturalizado en la
+          actualidad.
+        </p>
+        <h2 class="profile__name profile__name--section">Misión</h2>
+        <p class="profile__about">
+          Estamos orientados a solucionar problemas de software desde proyectos
+          pequeños, hasta el desarrollo y mantenimiento de sistemas complejos.
+        </p>
+        <p class="profile__about">
+          Estamos a disposición para la participación de otros proyectos, o en
+          brindar soporte en áreas relacionadas si es necesario.
+        </p>
+      </dialog>
+
+      <!-- panel de contacto: formulario lateral que manda los datos a /api/contact -->
+      <dialog
+        class="drawer"
+        id="contacto-panel"
+        aria-labelledby="contacto-panel-titulo"
+      >
+        <div class="drawer__head">
+          <h2 class="profile__name" id="contacto-panel-titulo">Hablemos</h2>
+          <form method="dialog">
+            <button class="profile__close" aria-label="Cerrar el formulario">
+              ×
+            </button>
+          </form>
+        </div>
+        <form
+          class="drawer__form js-contact"
+          action="/api/contact"
+          method="post"
+          data-u="contacto"
+          data-d="zon.net.ar"
+          data-min-words="10"
+          novalidate
+        >
+          <div class="field">
+            <label class="label" for="contacto-nombre">Nombre</label>
+            <input
+              class="field__input"
+              id="contacto-nombre"
+              type="text"
+              name="nombre"
+              autocomplete="name"
+              placeholder="Tu nombre"
+              required
+              aria-describedby="contacto-nombre-error"
+            />
+            <span
+              class="field__error"
+              id="contacto-nombre-error"
+              aria-live="polite"
+            ></span>
+          </div>
+          <div class="field">
+            <label class="label" for="contacto-mail">Mail</label>
+            <input
+              class="field__input"
+              id="contacto-mail"
+              type="email"
+              name="mail"
+              autocomplete="email"
+              placeholder="vos@ejemplo.com"
+              required
+              aria-describedby="contacto-mail-error"
+            />
+            <span
+              class="field__error"
+              id="contacto-mail-error"
+              aria-live="polite"
+            ></span>
+          </div>
+          <div class="field">
+            <label class="label" for="contacto-idea"
+              >Contanos tu idea o problema</label
+            >
+            <textarea
+              class="field__input field__input--area"
+              id="contacto-idea"
+              name="idea"
+              rows="6"
+              placeholder="Qué necesitás construir, qué problema tenés, con quién trabajás hoy."
+              required
+              aria-describedby="contacto-idea-count contacto-idea-error"
+            ></textarea>
+            <span class="field__count" id="contacto-idea-count"
+              >0 / 10 palabras</span
+            >
+            <span
+              class="field__error"
+              id="contacto-idea-error"
+              aria-live="polite"
+            ></span>
+          </div>
+          <!-- honeypot: invisible para personas; si un bot lo completa, el endpoint descarta el envío -->
+          <div class="honeypot" aria-hidden="true">
+            <label for="contacto-website">No completar este campo</label>
+            <input
+              id="contacto-website"
+              type="text"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+          <button class="cta" type="submit">
+            Enviar <span aria-hidden="true">→</span>
+          </button>
+          <p class="drawer__status" role="status" aria-live="polite"></p>
+        </form>
+      </dialog>
+
+      <footer class="footer">
+        <section
+          class="footer__contact-section"
+          id="contacto"
+          aria-labelledby="contacto-titulo"
+          tabindex="-1"
+        >
+          <h2 class="label label--strong" id="contacto-titulo">Contacto</h2>
+          <div class="footer__contact">
+            <a
+              class="footer__mail js-mail"
+              data-u="contacto"
+              data-d="zon.net.ar"
+              data-s="Nuevo proyecto"
+              href="#"
+              aria-label="Correo de contacto"
+              ><svg
+                class="detail-icon"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 6 9-6" /></svg
+              ><span class="js-mail-text"></span
+            ></a>
+            <button
+              class="footer__copy js-copy-mail"
+              type="button"
+              data-u="contacto"
+              data-d="zon.net.ar"
+              aria-label="Copiar el correo de contacto"
+            >
+              <svg
+                class="icon-copy"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path
+                  d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"
+                ></path>
+              </svg>
+              <svg
+                class="icon-check"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </button>
+            <span class="footer__copied" aria-live="polite"></span>
+          </div>
+        </section>
+        <div class="footer__meta">
+          <span>ZON · Consultoría y desarrollo de software</span>
+          <span>Última actualización · Diciembre 2026</span>
+        </div>
+      </footer>
     </div>
-    <p class="profile__about">Mateo desarrolla software con foco en backend y coordina cómo trabaja el equipo: desde el relevamiento de requerimientos junto con Tomás hasta la organización de tareas, entornos de desarrollo y entregas.</p>
-    <p class="profile__about">Estudiante avanzado de la Tecnicatura Universitaria Superior en Programación · UTN FRC.</p>
-    <div class="profile__grid">
-      <section>
-        <p class="label">Contacto</p>
-        <ul class="profile__list">
-          <li><a href="https://www.linkedin.com/in/mateo-del-lungo/" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m1 3a4 4 0 0 1 4 4v1"/></svg><span>LinkedIn</span></a></li>
-          <!-- Formato ofuscado: partir el dato en atributos; JS lo reconstruye al cargar. -->
-          <li><a class="js-mail" data-u="mateodellungo" data-d="gmail.com" href="#" aria-label="Email de Mateo"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="js-mail-text"></span></a></li>
-          <li><a class="js-tel" data-cc="54" data-a="9 351" data-b="753" data-c="6490" href="#" aria-label="Teléfono de Mateo"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg><span class="js-tel-text"></span></a></li>
-          <li><a href="https://portfolio.mateodellungo.com.ar" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12a24 24 0 0 0 18 0m-9 0v2"/></svg><span>Portfolio</span></a></li>
-        </ul>
-      </section>
-      <section class="profile__tools">
-        <p class="label">Herramientas</p>
-        <ul class="tags" role="list">
-          <li class="tag">C#</li>
-          <li class="tag">Java</li>
-          <li class="tag">Kotlin</li>
-          <li class="tag">TypeScript</li>
-          <li class="tag">.NET</li>
-          <li class="tag">Spring Boot</li>
-          <li class="tag">Angular</li>
-          <li class="tag">SQL Server</li>
-          <li class="tag">PostgreSQL</li>
-          <li class="tag">MongoDB</li>
-          <li class="tag">Git</li>
-          <li class="tag">Docker</li>
-          <li class="tag">Playwright</li>
-          <li class="tag">GitHub Actions</li>
-        </ul>
-      </section>
-    </div>
-  </dialog>
+    <script>
+      // tema oscuro (por defecto) y claro, persistido en el navegador
+      var themeToggle = document.getElementById("theme-toggle");
+      var themeMeta = document.querySelector('meta[name="theme-color"]');
+      var themeColors = { dark: "#000000", light: "#f0f8f5" };
 
-  <dialog class="profile" id="profile-tomas" aria-labelledby="profile-tomas-title">
-    <div class="profile__head">
-      <div>
-        <p class="label">Ficha</p>
-        <h2 class="profile__name" id="profile-tomas-title">Tomás Aparicio</h2>
-      </div>
-      <form method="dialog">
-        <button class="profile__close" aria-label="Cerrar ficha">×</button>
-      </form>
-    </div>
-    <p class="profile__about">Tomás trabaja en ingeniería de software y consultoría tecnológica. Releva requerimientos junto con Mateo, compara alternativas y ayuda a definir el alcance y la arquitectura de cada solución según su viabilidad técnica y económica.</p>
-    <p class="profile__about">Estudiante avanzado de Ingeniería en Sistemas de Información · UTN FRC.</p>
-    <div class="profile__grid">
-      <section>
-        <p class="label">Contacto</p>
-        <ul class="profile__list">
-          <li><a href="https://www.linkedin.com/in/tomas-aparicio/" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m1 3a4 4 0 0 1 4 4v1"/></svg><span>LinkedIn</span></a></li>
-          <li><a href="https://tomilomi.github.io/" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12a24 24 0 0 0 18 0m-9 0v2"/></svg><span>Portfolio</span></a></li>
-        </ul>
-      </section>
-      <section class="profile__tools">
-        <p class="label">Herramientas</p>
-        <ul class="tags" role="list">
-          <li class="tag">Java</li>
-          <li class="tag">Python</li>
-          <li class="tag">JavaScript</li>
-          <li class="tag">SQL</li>
-          <li class="tag">Spring Boot</li>
-          <li class="tag">React</li>
-          <li class="tag">PostgreSQL</li>
-          <li class="tag">Git</li>
-          <li class="tag">Docker</li>
-          <li class="tag">Linux</li>
-          <li class="tag">Maven</li>
-          <li class="tag">Excel para análisis cuantitativo</li>
-        </ul>
-      </section>
-    </div>
-  </dialog>
-
-  <dialog class="profile" id="profile-lucila" aria-labelledby="profile-lucila-title">
-    <div class="profile__head">
-      <div>
-        <p class="label">Ficha</p>
-        <h2 class="profile__name" id="profile-lucila-title">Lucila Olguín</h2>
-      </div>
-      <form method="dialog">
-        <button class="profile__close" aria-label="Cerrar ficha">×</button>
-      </form>
-    </div>
-    <p class="profile__about">Luci acompaña a los clientes durante el proyecto y traduce las decisiones del equipo a un lenguaje claro. Desde el diseño industrial, aporta criterios para aplicar normas y restricciones del proyecto, diseña la experiencia y las interfaces, y ayuda a organizar la documentación que entregamos.</p>
-    <p class="profile__about">Estudiante avanzada de Diseño Industrial.</p>
-  </dialog>
-
-  <dialog class="profile" id="profile-mision" aria-label="Misión y visión">
-    <div class="profile__head profile__head--actions">
-      <form method="dialog">
-        <button class="profile__close" aria-label="Cerrar misión y visión">×</button>
-      </form>
-    </div>
-    <h2 class="profile__name profile__name--section">Visión</h2>
-    <p class="profile__about">Valoramos el manejo responsable, seguro y privado de los datos. No compartimos las prácticas predatorias que se han naturalizado en la actualidad.</p>
-    <h2 class="profile__name profile__name--section">Misión</h2>
-    <p class="profile__about">Estamos orientados a solucionar problemas de software desde proyectos pequeños, hasta el desarrollo y mantenimiento de sistemas complejos.</p>
-    <p class="profile__about">Estamos a disposición para la participación de otros proyectos, o en brindar soporte en áreas relacionadas si es necesario.</p>
-  </dialog>
-
-  <!-- panel de contacto: formulario lateral que manda los datos a /api/contact -->
-  <dialog class="drawer" id="contacto-panel" aria-labelledby="contacto-panel-titulo">
-    <div class="drawer__head">
-      <h2 class="profile__name" id="contacto-panel-titulo">Hablemos</h2>
-      <form method="dialog">
-        <button class="profile__close" aria-label="Cerrar el formulario">×</button>
-      </form>
-    </div>
-    <form class="drawer__form js-contact" action="/api/contact" method="post" data-u="contacto" data-d="zon.net.ar" data-min-words="10" novalidate>
-      <div class="field">
-        <label class="label" for="contacto-nombre">Nombre</label>
-        <input class="field__input" id="contacto-nombre" type="text" name="nombre" autocomplete="name" placeholder="Tu nombre" required aria-describedby="contacto-nombre-error">
-        <span class="field__error" id="contacto-nombre-error" aria-live="polite"></span>
-      </div>
-      <div class="field">
-        <label class="label" for="contacto-mail">Mail</label>
-        <input class="field__input" id="contacto-mail" type="email" name="mail" autocomplete="email" placeholder="vos@ejemplo.com" required aria-describedby="contacto-mail-error">
-        <span class="field__error" id="contacto-mail-error" aria-live="polite"></span>
-      </div>
-      <div class="field">
-        <label class="label" for="contacto-idea">Contanos tu idea o problema</label>
-        <textarea class="field__input field__input--area" id="contacto-idea" name="idea" rows="6" placeholder="Qué necesitás construir, qué problema tenés, con quién trabajás hoy." required aria-describedby="contacto-idea-count contacto-idea-error"></textarea>
-        <span class="field__count" id="contacto-idea-count">0 / 10 palabras</span>
-        <span class="field__error" id="contacto-idea-error" aria-live="polite"></span>
-      </div>
-      <!-- honeypot: invisible para personas; si un bot lo completa, el endpoint descarta el envío -->
-      <div class="honeypot" aria-hidden="true">
-        <label for="contacto-website">No completar este campo</label>
-        <input id="contacto-website" type="text" name="website" tabindex="-1" autocomplete="off">
-      </div>
-      <button class="cta" type="submit">Enviar <span aria-hidden="true">→</span></button>
-      <p class="drawer__status" role="status" aria-live="polite"></p>
-    </form>
-  </dialog>
-
-  <footer class="footer">
-    <section class="footer__contact-section" id="contacto" aria-labelledby="contacto-titulo" tabindex="-1">
-      <h2 class="label label--strong" id="contacto-titulo">Contacto</h2>
-      <div class="footer__contact">
-        <a class="footer__mail js-mail" data-u="contacto" data-d="zon.net.ar" data-s="Nuevo proyecto" href="#" aria-label="Correo de contacto"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="js-mail-text"></span></a>
-        <button class="footer__copy js-copy-mail" type="button" data-u="contacto" data-d="zon.net.ar" aria-label="Copiar el correo de contacto">
-          <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-          </svg>
-          <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <polyline points="20 6 9 17 4 12"></polyline>
-          </svg>
-        </button>
-        <span class="footer__copied" aria-live="polite"></span>
-      </div>
-    </section>
-    <div class="footer__meta">
-      <span>ZON · Consultoría y desarrollo de software</span>
-      <span>Última actualización · Diciembre 2026</span>
-    </div>
-  </footer>
-
-</div>
-<script>
-  // tema oscuro (por defecto) y claro, persistido en el navegador
-  var themeToggle = document.getElementById('theme-toggle');
-  var themeMeta = document.querySelector('meta[name="theme-color"]');
-  var themeColors = { dark: '#000000', light: '#f0f8f5' };
-
-  function applyTheme(theme) {
-    if (theme !== 'light') theme = 'dark';
-    document.documentElement.dataset.theme = theme;
-    themeMeta.content = themeColors[theme];
-    themeToggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
-  }
-
-  applyTheme(document.documentElement.dataset.theme);
-  themeToggle.hidden = false;
-  themeToggle.addEventListener('click', function () {
-    var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (document.startViewTransition && !reduce) {
-      // el barrido radial arranca desde el centro del botón
-      var box = themeToggle.getBoundingClientRect();
-      var root = document.documentElement;
-      root.style.setProperty('--theme-x', box.left + box.width / 2 + 'px');
-      root.style.setProperty('--theme-y', box.top + box.height / 2 + 'px');
-      document.startViewTransition(function () {
-        applyTheme(next);
-      });
-    } else {
-      document.documentElement.classList.add('theme-fade');
-      applyTheme(next);
-      setTimeout(function () {
-        document.documentElement.classList.remove('theme-fade');
-      }, 400);
-    }
-    try {
-      localStorage.setItem('zon-theme', next);
-    } catch (error) {
-      // El cambio vale solo para esta visita cuando el navegador bloquea el almacenamiento.
-    }
-  });
-
-  // tabs
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
-  function selectTab(tab) {
-    tabs.forEach(function (t) {
-      var on = t === tab;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-    });
-  }
-  tabs.forEach(function (tab, i) {
-    tab.addEventListener('click', function () {
-      selectTab(tab);
-      var panel = document.getElementById(tab.getAttribute('aria-controls'));
-      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      panel.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    });
-    tab.addEventListener('keydown', function (e) {
-      var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!dir) return;
-      e.preventDefault();
-      var next = tabs[(i + dir + tabs.length) % tabs.length];
-      next.focus();
-      selectTab(next);
-    });
-  });
-
-  // member profiles
-  document.querySelectorAll('[data-dialog]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var dialog = document.getElementById(btn.getAttribute('data-dialog'));
-      if (dialog) dialog.showModal();
-    });
-  });
-
-  // los modales y el panel se cierran con la animación inversa a la de apertura
-  function closeDialog(dialog) {
-    if (!dialog.open || dialog.classList.contains('is-closing')) return;
-    dialog.classList.add('is-closing');
-    var finish = function () {
-      dialog.classList.remove('is-closing');
-      dialog.close();
-    };
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) finish();
-    else setTimeout(finish, 220);
-  }
-
-  document.querySelectorAll('dialog.profile, dialog.drawer').forEach(function (dialog) {
-    // el padding del modal también es "dialog": solo cerrar fuera del cuadro.
-    // El click de teclado (Enter/Espacio) llega con coordenadas 0,0 y target en
-    // el botón, así que se ignora.
-    dialog.addEventListener('click', function (e) {
-      if (e.target !== dialog) return;
-      var r = dialog.getBoundingClientRect();
-      var outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-      if (outside) closeDialog(dialog);
-    });
-    // la × usa <form method="dialog">, que cierra al instante: se intercepta
-    dialog.querySelectorAll('form[method="dialog"]').forEach(function (f) {
-      f.addEventListener('submit', function (e) {
-        e.preventDefault();
-        closeDialog(dialog);
-      });
-    });
-    // Escape también pasa por la animación
-    dialog.addEventListener('cancel', function (e) {
-      e.preventDefault();
-      closeDialog(dialog);
-    });
-  });
-
-  function mailOf(el) {
-    return el.getAttribute('data-u') + '@' + el.getAttribute('data-d');
-  }
-  function telOf(el) {
-    return ('+' + el.getAttribute('data-cc') + ' ' + el.getAttribute('data-a') + ' ' + el.getAttribute('data-b') + ' ' + el.getAttribute('data-c')).replace(/\s+/g, ' ').trim();
-  }
-  function telHref(el) {
-    return ('tel:+' + el.getAttribute('data-cc') + el.getAttribute('data-a') + el.getAttribute('data-b') + el.getAttribute('data-c')).replace(/\s+/g, '');
-  }
-  document.querySelectorAll('.js-mail').forEach(function (a) {
-    var addr = mailOf(a);
-    var subject = a.getAttribute('data-s');
-    a.href = 'mailto:' + addr + (subject ? '?subject=' + encodeURIComponent(subject) : '');
-    var t = a.querySelector('.js-mail-text');
-    if (t) t.textContent = addr;
-    else if (a.classList.contains('js-mail-text')) a.textContent = addr;
-  });
-  document.querySelectorAll('.js-tel').forEach(function (a) {
-    var t = a.querySelector('.js-tel-text');
-    a.href = telHref(a);
-    if (t) t.textContent = telOf(a);
-    else if (a.classList.contains('js-tel-text')) a.textContent = telOf(a);
-  });
-
-  // el formulario no tiene backend: valida los datos y arma un mailto
-  document.querySelectorAll('.js-contact').forEach(function (form) {
-    var nombre = form.elements.nombre;
-    var mail = form.elements.mail;
-    var idea = form.elements.idea;
-    var minWords = Number(form.getAttribute('data-min-words')) || 10;
-    var nombreError = form.querySelector('#contacto-nombre-error');
-    var mailError = form.querySelector('#contacto-mail-error');
-    var ideaError = form.querySelector('#contacto-idea-error');
-    var count = form.querySelector('#contacto-idea-count');
-    var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    var status = form.querySelector('.drawer__status');
-    var button = form.querySelector('button[type="submit"]');
-    var submitted = false;
-
-    function wordsOf(text) {
-      var t = text.trim();
-      return t ? t.split(/\s+/).length : 0;
-    }
-    function setError(input, slot, message) {
-      slot.textContent = message || '';
-      input.setAttribute('aria-invalid', message ? 'true' : 'false');
-      return !message;
-    }
-    function updateCount() {
-      var n = wordsOf(idea.value);
-      count.textContent = n + ' / ' + minWords + ' palabras';
-      count.classList.toggle('is-ok', n >= minWords);
-    }
-    function checkNombre() {
-      if (!nombre.value.trim()) return setError(nombre, nombreError, '¿Cómo te llamás?');
-      return setError(nombre, nombreError, '');
-    }
-    function checkMail() {
-      var v = mail.value.trim();
-      if (!v) return setError(mail, mailError, 'Escribí tu mail.');
-      if (!EMAIL.test(v)) return setError(mail, mailError, 'Ese mail no parece válido.');
-      return setError(mail, mailError, '');
-    }
-    function checkIdea() {
-      var n = wordsOf(idea.value);
-      updateCount();
-      if (!n) return setError(idea, ideaError, 'Contanos qué necesitás.');
-      if (n < minWords) {
-        var falta = minWords - n;
-        return setError(idea, ideaError, 'Sumá ' + falta + (falta === 1 ? ' palabra más' : ' palabras más') + ' para darnos contexto.');
+      function applyTheme(theme) {
+        if (theme !== "light") theme = "dark";
+        document.documentElement.dataset.theme = theme;
+        themeMeta.content = themeColors[theme];
+        themeToggle.setAttribute(
+          "aria-pressed",
+          theme === "light" ? "true" : "false",
+        );
       }
-      return setError(idea, ideaError, '');
-    }
 
-    // mientras escribe no se reta: el error aparece al salir del campo o al enviar
-    nombre.addEventListener('input', function () {
-      if (submitted) checkNombre();
-    });
-    mail.addEventListener('input', function () {
-      if (submitted) checkMail();
-    });
-    idea.addEventListener('input', function () {
-      updateCount();
-      if (submitted) checkIdea();
-    });
-    nombre.addEventListener('blur', function () {
-      if (submitted || nombre.value.trim()) checkNombre();
-    });
-    mail.addEventListener('blur', function () {
-      if (submitted || mail.value.trim()) checkMail();
-    });
-    idea.addEventListener('blur', function () {
-      if (submitted || idea.value.trim()) checkIdea();
-    });
+      applyTheme(document.documentElement.dataset.theme);
+      themeToggle.hidden = false;
+      themeToggle.addEventListener("click", function () {
+        var next =
+          document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        var reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (document.startViewTransition && !reduce) {
+          // el barrido radial arranca desde el centro del botón
+          var box = themeToggle.getBoundingClientRect();
+          var root = document.documentElement;
+          root.style.setProperty("--theme-x", box.left + box.width / 2 + "px");
+          root.style.setProperty("--theme-y", box.top + box.height / 2 + "px");
+          document.startViewTransition(function () {
+            applyTheme(next);
+          });
+        } else {
+          document.documentElement.classList.add("theme-fade");
+          applyTheme(next);
+          setTimeout(function () {
+            document.documentElement.classList.remove("theme-fade");
+          }, 400);
+        }
+        try {
+          localStorage.setItem("zon-theme", next);
+        } catch (error) {
+          // El cambio vale solo para esta visita cuando el navegador bloquea el almacenamiento.
+        }
+      });
 
-    function mailtoHref() {
-      var body = 'Nombre: ' + nombre.value.trim() + '\nMail: ' + mail.value.trim() + '\n\n' + idea.value.trim();
-      return 'mailto:' + mailOf(form) + '?subject=' + encodeURIComponent('Consulta a ZON') + '&body=' + encodeURIComponent(body);
-    }
-    function clearErrors() {
-      setError(nombre, nombreError, '');
-      setError(mail, mailError, '');
-      setError(idea, ideaError, '');
-      submitted = false;
-      updateCount();
-    }
-    function clearStatus() {
-      status.textContent = '';
-      status.classList.remove('is-error', 'is-success');
-    }
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (button.dataset.sent === '1') return; // anti-doble-envío tras éxito
-      submitted = true;
-      var nombreOk = checkNombre();
-      var mailOk = checkMail();
-      var ideaOk = checkIdea();
-      if (!nombreOk || !mailOk || !ideaOk) {
-        (!nombreOk ? nombre : !mailOk ? mail : idea).focus();
-        return;
+      // tabs
+      var tabs = Array.prototype.slice.call(
+        document.querySelectorAll('[role="tab"]'),
+      );
+      function selectTab(tab) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle("is-active", on);
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        });
       }
-      if (button.disabled) return;
-      button.disabled = true;
-      button.textContent = 'Enviando…';
-      clearStatus();
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () {
+          selectTab(tab);
+          var panel = document.getElementById(
+            tab.getAttribute("aria-controls"),
+          );
+          var reduce = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          panel.scrollIntoView({
+            behavior: reduce ? "auto" : "smooth",
+            block: "center",
+          });
+        });
+        tab.addEventListener("keydown", function (e) {
+          var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+          if (!dir) return;
+          e.preventDefault();
+          var next = tabs[(i + dir + tabs.length) % tabs.length];
+          next.focus();
+          selectTab(next);
+        });
+      });
 
-      fetch(form.getAttribute('action'), {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          nombre: nombre.value.trim(),
-          mail: mail.value.trim(),
-          idea: idea.value.trim(),
-          website: form.elements.website.value
-        })
-      }).then(function (res) {
-        if (!res.ok) throw new Error(String(res.status));
-        clearErrors();
-        status.textContent = '¡Listo! Recibimos tu mensaje y te respondemos a la brevedad.';
-        status.classList.add('is-success');
-        button.dataset.sent = '1';
-        button.textContent = 'Ya enviado';
-        // reset suave tras 5s para permitir otro envío si se reabre el panel
-        setTimeout(function () {
-          form.reset();
-          clearErrors();
-          button.dataset.sent = '0';
-          button.disabled = false;
-          button.innerHTML = 'Enviar <span aria-hidden="true">→</span>';
+      // member profiles
+      document.querySelectorAll("[data-dialog]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var dialog = document.getElementById(btn.getAttribute("data-dialog"));
+          if (dialog) dialog.showModal();
+        });
+      });
+
+      // los modales y el panel se cierran con la animación inversa a la de apertura
+      function closeDialog(dialog) {
+        if (!dialog.open || dialog.classList.contains("is-closing")) return;
+        dialog.classList.add("is-closing");
+        var finish = function () {
+          dialog.classList.remove("is-closing");
+          dialog.close();
+        };
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+          finish();
+        else setTimeout(finish, 220);
+      }
+
+      document
+        .querySelectorAll("dialog.profile, dialog.drawer")
+        .forEach(function (dialog) {
+          // el padding del modal también es "dialog": solo cerrar fuera del cuadro.
+          // El click de teclado (Enter/Espacio) llega con coordenadas 0,0 y target en
+          // el botón, así que se ignora.
+          dialog.addEventListener("click", function (e) {
+            if (e.target !== dialog) return;
+            var r = dialog.getBoundingClientRect();
+            var outside =
+              e.clientX < r.left ||
+              e.clientX > r.right ||
+              e.clientY < r.top ||
+              e.clientY > r.bottom;
+            if (outside) closeDialog(dialog);
+          });
+          // la × usa <form method="dialog">, que cierra al instante: se intercepta
+          dialog
+            .querySelectorAll('form[method="dialog"]')
+            .forEach(function (f) {
+              f.addEventListener("submit", function (e) {
+                e.preventDefault();
+                closeDialog(dialog);
+              });
+            });
+          // Escape también pasa por la animación
+          dialog.addEventListener("cancel", function (e) {
+            e.preventDefault();
+            closeDialog(dialog);
+          });
+        });
+
+      function mailOf(el) {
+        return el.getAttribute("data-u") + "@" + el.getAttribute("data-d");
+      }
+      function telOf(el) {
+        return (
+          "+" +
+          el.getAttribute("data-cc") +
+          " " +
+          el.getAttribute("data-a") +
+          " " +
+          el.getAttribute("data-b") +
+          " " +
+          el.getAttribute("data-c")
+        )
+          .replace(/\s+/g, " ")
+          .trim();
+      }
+      function telHref(el) {
+        return (
+          "tel:+" +
+          el.getAttribute("data-cc") +
+          el.getAttribute("data-a") +
+          el.getAttribute("data-b") +
+          el.getAttribute("data-c")
+        ).replace(/\s+/g, "");
+      }
+      document.querySelectorAll(".js-mail").forEach(function (a) {
+        var addr = mailOf(a);
+        var subject = a.getAttribute("data-s");
+        a.href =
+          "mailto:" +
+          addr +
+          (subject ? "?subject=" + encodeURIComponent(subject) : "");
+        var t = a.querySelector(".js-mail-text");
+        if (t) t.textContent = addr;
+        else if (a.classList.contains("js-mail-text")) a.textContent = addr;
+      });
+      document.querySelectorAll(".js-tel").forEach(function (a) {
+        var t = a.querySelector(".js-tel-text");
+        a.href = telHref(a);
+        if (t) t.textContent = telOf(a);
+        else if (a.classList.contains("js-tel-text")) a.textContent = telOf(a);
+      });
+
+      // el formulario no tiene backend: valida los datos y arma un mailto
+      document.querySelectorAll(".js-contact").forEach(function (form) {
+        var nombre = form.elements.nombre;
+        var mail = form.elements.mail;
+        var idea = form.elements.idea;
+        var minWords = Number(form.getAttribute("data-min-words")) || 10;
+        var nombreError = form.querySelector("#contacto-nombre-error");
+        var mailError = form.querySelector("#contacto-mail-error");
+        var ideaError = form.querySelector("#contacto-idea-error");
+        var count = form.querySelector("#contacto-idea-count");
+        var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        var status = form.querySelector(".drawer__status");
+        var button = form.querySelector('button[type="submit"]');
+        var submitted = false;
+
+        function wordsOf(text) {
+          var t = text.trim();
+          return t ? t.split(/\s+/).length : 0;
+        }
+        function setError(input, slot, message) {
+          slot.textContent = message || "";
+          input.setAttribute("aria-invalid", message ? "true" : "false");
+          return !message;
+        }
+        function updateCount() {
+          var n = wordsOf(idea.value);
+          count.textContent = n + " / " + minWords + " palabras";
+          count.classList.toggle("is-ok", n >= minWords);
+        }
+        function checkNombre() {
+          if (!nombre.value.trim())
+            return setError(nombre, nombreError, "¿Cómo te llamás?");
+          return setError(nombre, nombreError, "");
+        }
+        function checkMail() {
+          var v = mail.value.trim();
+          if (!v) return setError(mail, mailError, "Escribí tu mail.");
+          if (!EMAIL.test(v))
+            return setError(mail, mailError, "Ese mail no parece válido.");
+          return setError(mail, mailError, "");
+        }
+        function checkIdea() {
+          var n = wordsOf(idea.value);
+          updateCount();
+          if (!n) return setError(idea, ideaError, "Contanos qué necesitás.");
+          if (n < minWords) {
+            var falta = minWords - n;
+            return setError(
+              idea,
+              ideaError,
+              "Sumá " +
+                falta +
+                (falta === 1 ? " palabra más" : " palabras más") +
+                " para darnos contexto.",
+            );
+          }
+          return setError(idea, ideaError, "");
+        }
+
+        // mientras escribe no se reta: el error aparece al salir del campo o al enviar
+        nombre.addEventListener("input", function () {
+          if (submitted) checkNombre();
+        });
+        mail.addEventListener("input", function () {
+          if (submitted) checkMail();
+        });
+        idea.addEventListener("input", function () {
+          updateCount();
+          if (submitted) checkIdea();
+        });
+        nombre.addEventListener("blur", function () {
+          if (submitted || nombre.value.trim()) checkNombre();
+        });
+        mail.addEventListener("blur", function () {
+          if (submitted || mail.value.trim()) checkMail();
+        });
+        idea.addEventListener("blur", function () {
+          if (submitted || idea.value.trim()) checkIdea();
+        });
+
+        function mailtoHref() {
+          var body =
+            "Nombre: " +
+            nombre.value.trim() +
+            "\nMail: " +
+            mail.value.trim() +
+            "\n\n" +
+            idea.value.trim();
+          return (
+            "mailto:" +
+            mailOf(form) +
+            "?subject=" +
+            encodeURIComponent("Consulta a ZON") +
+            "&body=" +
+            encodeURIComponent(body)
+          );
+        }
+        function clearErrors() {
+          setError(nombre, nombreError, "");
+          setError(mail, mailError, "");
+          setError(idea, ideaError, "");
+          submitted = false;
+          updateCount();
+        }
+        function clearStatus() {
+          status.textContent = "";
+          status.classList.remove("is-error", "is-success");
+        }
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (button.dataset.sent === "1") return; // anti-doble-envío tras éxito
+          submitted = true;
+          var nombreOk = checkNombre();
+          var mailOk = checkMail();
+          var ideaOk = checkIdea();
+          if (!nombreOk || !mailOk || !ideaOk) {
+            (!nombreOk ? nombre : !mailOk ? mail : idea).focus();
+            return;
+          }
+          if (button.disabled) return;
+          button.disabled = true;
+          button.textContent = "Enviando…";
           clearStatus();
-        }, 5000);
-      }).catch(function () {
-        // si falla no se pierde nada: los campos quedan como estaban
-        status.textContent = 'No pudimos enviarlo. ';
-        status.classList.add('is-error');
-        var a = document.createElement('a');
-        a.href = mailtoHref();
-        a.textContent = 'Mandalo desde tu correo';
-        status.appendChild(a);
-        status.appendChild(document.createTextNode('.'));
-        button.disabled = false;
-        button.innerHTML = 'Enviar <span aria-hidden="true">→</span>';
+
+          fetch(form.getAttribute("action"), {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nombre: nombre.value.trim(),
+              mail: mail.value.trim(),
+              idea: idea.value.trim(),
+              website: form.elements.website.value,
+            }),
+          })
+            .then(function (res) {
+              if (!res.ok) throw new Error(String(res.status));
+              clearErrors();
+              status.textContent =
+                "¡Listo! Recibimos tu mensaje y te respondemos a la brevedad.";
+              status.classList.add("is-success");
+              button.dataset.sent = "1";
+              button.textContent = "Ya enviado";
+              // reset suave tras 5s para permitir otro envío si se reabre el panel
+              setTimeout(function () {
+                form.reset();
+                clearErrors();
+                button.dataset.sent = "0";
+                button.disabled = false;
+                button.innerHTML = 'Enviar <span aria-hidden="true">→</span>';
+                clearStatus();
+              }, 5000);
+            })
+            .catch(function () {
+              // si falla no se pierde nada: los campos quedan como estaban
+              status.textContent = "No pudimos enviarlo. ";
+              status.classList.add("is-error");
+              var a = document.createElement("a");
+              a.href = mailtoHref();
+              a.textContent = "Mandalo desde tu correo";
+              status.appendChild(a);
+              status.appendChild(document.createTextNode("."));
+              button.disabled = false;
+              button.innerHTML = 'Enviar <span aria-hidden="true">→</span>';
+            });
+        });
+
+        updateCount();
       });
-    });
 
-    updateCount();
-  });
-
-  document.querySelectorAll('[data-copy], .js-copy-mail').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var text = btn.getAttribute('data-copy') || mailOf(btn);
-      var status = btn.nextElementSibling;
-      var restore;
-      var done = function () {
-        btn.classList.add('is-copied');
-        if (status) status.textContent = 'Copiado';
-        clearTimeout(restore);
-        restore = setTimeout(function () {
-          btn.classList.remove('is-copied');
-          if (status) status.textContent = '';
-        }, 1600);
-      };
-      var fallback = function () {
-        var ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) {}
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } else {
-        fallback();
-      }
-    });
-  });
-</script>
-</body>
+      document
+        .querySelectorAll("[data-copy], .js-copy-mail")
+        .forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var text = btn.getAttribute("data-copy") || mailOf(btn);
+            var status = btn.nextElementSibling;
+            var restore;
+            var done = function () {
+              btn.classList.add("is-copied");
+              if (status) status.textContent = "Copiado";
+              clearTimeout(restore);
+              restore = setTimeout(function () {
+                btn.classList.remove("is-copied");
+                if (status) status.textContent = "";
+              }, 1600);
+            };
+            var fallback = function () {
+              var ta = document.createElement("textarea");
+              ta.value = text;
+              ta.setAttribute("readonly", "");
+              ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+              document.body.appendChild(ta);
+              ta.select();
+              try {
+                document.execCommand("copy");
+                done();
+              } catch (e) {}
+              document.body.removeChild(ta);
+            };
+            if (navigator.clipboard && window.isSecureContext) {
+              navigator.clipboard.writeText(text).then(done, fallback);
+            } else {
+              fallback();
+            }
+          });
+        });
+    </script>
+  </body>
 </html>
