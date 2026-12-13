@@ -4,11 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ZON - Software</title>
-  <meta name="description" content="Grupo de software. Diseñamos, construimos y desplegamos productos a medida. Sin intermediarios: hablás con quien escribe el código.">
+  <meta name="description" content="Consultoría, diseño y desarrollo de software. Te ayudamos a definir qué construir, crear un producto digital o mejorar el software que ya usás.">
   <meta name="theme-color" content="#000000">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ZON - Software">
-  <meta property="og:description" content="Diseñamos, construimos y desplegamos productos a medida.">
+  <meta property="og:description" content="Consultoría, diseño y desarrollo de software. Te ayudamos a definir qué construir, crear un producto digital o mejorar el software que ya usás.">
+  <script>
+    // El tema se aplica antes del primer pintado para evitar el destello al recargar.
+    try {
+      if (localStorage.getItem('zon-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+        document.querySelector('meta[name="theme-color"]').content = '#f0f8f5';
+      }
+    } catch (error) {}
+  </script>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23000'/><text x='16' y='23' font-family='monospace' font-size='17' fill='%23fff' text-anchor='middle'>Z</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,11 +32,9 @@
       <span class="brand__mark">ZON</span>
       <span class="brand__sub">SOFTWARE</span>
     </div>
-    <div class="masthead__meta">
-      <!-- TODO: availability is placeholder copy -->
-      <div class="status">
-        <span class="status__dot" aria-hidden="true"></span>DISPONIBLES · Q1 2027
-      </div>
+    <div class="masthead__actions">
+      <a class="masthead__contact" href="#contacto">Contacto</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="false" hidden>Tema claro</button>
     </div>
   </header>
 
@@ -35,13 +42,9 @@
 
     <section class="hero">
       <div class="hero__copy">
-        <p class="label">Grupo de software</p>
-        <h1>ZON</h1>
-        <div class="hero__intro">
-          <p class="hero__note">Observamos, analizamos y solucionamos</p>
-          <p class="hero__note">Somos un equipo pequeño que cuenta con habilidades en desarrollo y arquitectura de software, y diseño integral.</p>
-        </div>
-        <a class="cta js-mail" data-u="contacto" data-d="zon.net.ar" data-s="Nuevo proyecto" href="#">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
+        <h1>Consultoría, diseño y <span class="text-accent">desarrollo de software</span></h1>
+        <p class="hero__note">Te ayudamos a decidir qué construir, crear un producto digital o mejorar el software que ya usás.</p>
+        <a class="cta" href="#contacto">Hablemos de tu proyecto <span aria-hidden="true">→</span></a>
       </div>
       <!-- photo slot: swap the background-image in styles.css for real photography -->
       <div class="hero__media"></div>
@@ -59,11 +62,9 @@
     <section class="panel" id="panel-nosotros" role="tabpanel" aria-labelledby="tab-nosotros" tabindex="0">
       <section class="bento">
         <div class="bento__copy">
-          <p class="label label--strong">Visión</p>
-          <p>Valoramos el manejo responsable, seguro y privado de los datos. No compartimos las prácticas predatorias que se han naturalizado en la actualidad.</p>
-          <p class="label label--strong">Misión</p>
-          <p>Estamos orientados a solucionar problemas de software desde proyectos pequeños, hasta el desarrollo y mantención de sistemas complejos.</p>
-          <p>Estamos a disposición para la participación de otros proyectos, o en brindar soporte en áreas relacionadas si es necesario.</p>
+          <p>Somos ZON, un <strong class="text-accent">equipo de tres personas</strong> que combina consultoría, diseño y desarrollo de software.</p>
+          <p>Trabajamos juntos desde la primera conversación. Escuchamos lo que necesitás, evaluamos las opciones y, si el proyecto requiere construir o mejorar software, el mismo equipo se encarga de hacerlo.</p>
+          <p>Nos interesa aplicar la tecnología a <strong class="text-accent">desafíos ambientales y de sostenibilidad</strong>.</p>
         </div>
         <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
         <ul class="team-grid">
@@ -71,7 +72,7 @@
             <div class="member__photo" style="background-image: url('public/assets/WhatsApp%20Image%202026-03-21%20at%2017.55.24.jpeg')"></div>
             <div class="member__info">
               <span class="member__name">Mateo Del Lungo</span>
-              <span class="member__role">Desarrollador</span>
+              <span class="member__role with-detail-icon"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m8 6-6 6 6 6m8-12 6 6-6 6M14 4l-4 16"/></svg><span>Desarrollo y coordinación técnica</span></span>
             </div>
             <button class="folder" type="button" data-profile="profile-mateo" aria-label="Ver la ficha de Mateo Del Lungo">
               <span class="folder__back">
@@ -84,12 +85,12 @@
             </button>
           </li>
           <li class="member">
-            <div class="member__photo" style="background-image: url('https://picsum.photos/seed/zon-tomas/600/750?grayscale')"></div>
+            <div class="member__photo member__photo--tomas" style="background-image: url('public/assets/tomas-aparicio.jpg')"></div>
             <div class="member__info">
-              <span class="member__name">Tomas Aparicio</span>
-              <span class="member__role">Desarrollador</span>
+              <span class="member__name">Tomás Aparicio</span>
+              <span class="member__role with-detail-icon"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4 4-2Z"/></svg><span>Ingeniería y consultoría</span></span>
             </div>
-            <button class="folder" type="button" data-profile="profile-tomas" aria-label="Ver la ficha de Tomas Aparicio">
+            <button class="folder" type="button" data-profile="profile-tomas" aria-label="Ver la ficha de Tomás Aparicio">
               <span class="folder__back">
                 <span class="paper"></span>
                 <span class="paper"></span>
@@ -102,10 +103,10 @@
           <li class="member">
             <div class="member__photo" style="background-image: url('https://picsum.photos/seed/zon-lucila/600/750?grayscale')"></div>
             <div class="member__info">
-              <span class="member__name">Lucila Olguin</span>
-              <span class="member__role">Diseñadora</span>
+              <span class="member__name">Lucila Olguín</span>
+              <span class="member__role with-detail-icon"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m4 17 12-12 3 3L7 20H4v-3Zm9-9 3 3M4 4h5M4 4v5m16 11h-5m5 0v-5"/></svg><span>Diseño industrial y relación con clientes</span></span>
             </div>
-            <button class="folder" type="button" data-profile="profile-lucila" aria-label="Ver la ficha de Lucila Olguin">
+            <button class="folder" type="button" data-profile="profile-lucila" aria-label="Ver la ficha de Lucila Olguín">
               <span class="folder__back">
                 <span class="paper"></span>
                 <span class="paper"></span>
@@ -122,50 +123,26 @@
     <section class="panel" id="panel-servicios" role="tabpanel" aria-labelledby="tab-servicios" tabindex="0" hidden>
       <section class="bento">
         <div class="bento__copy">
-          <p class="label label--strong">Qué hacemos</p>
-          <p>Un solo equipo cubre el ciclo completo: research, diseño, implementación y despliegue. Sin traspasos entre agencias.</p>
-          <p class="tags">
-            <span class="tag">Diseño de producto</span>
-            <span class="tag">Desarrollo web</span>
-            <span class="tag">APIs y backend</span>
-            <span class="tag">Apps mobile</span>
-            <span class="tag">Cloud y DevOps</span>
-            <span class="tag">Mantenimiento del sistema</span>
-          </p>
-          <p class="label label--strong">Metodología de trabajo</p>
-          <p>Implementamos metodologías ágiles, estamos familiarizados con trabajos de campo, plazos cortos, comunicación orgánica con los clientes y entrega de avances según se solicite.</p>
+          <h2 class="label label--strong">Servicios</h2>
+          <p>Podés trabajar con ZON en una etapa puntual o contar con el equipo desde el diagnóstico hasta la puesta en marcha.</p>
         </div>
         <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
         <ul class="services">
           <li class="service">
-            <span class="service__num">01</span>
-            <span class="service__name">Diseño de producto</span>
-            <span class="service__note">Research, prototipos y sistemas de diseño antes de escribir una línea de código.</span>
+            <span class="service__name">Consultoría tecnológica</span>
+            <span class="service__note">Relevamos tu situación y te entregamos un diagnóstico con próximos pasos. Si lo necesitás, hacemos seguimiento durante la implementación.</span>
           </li>
           <li class="service">
-            <span class="service__num">02</span>
-            <span class="service__name">Desarrollo web</span>
-            <span class="service__note">Sitios y aplicaciones con foco en performance, accesibilidad y mantenimiento.</span>
+            <span class="service__name">Diseño y desarrollo</span>
+            <span class="service__note">Definimos el alcance, diseñamos la experiencia y construimos un producto digital a medida.</span>
           </li>
           <li class="service">
-            <span class="service__num">03</span>
-            <span class="service__name">APIs y backend</span>
-            <span class="service__note">Servicios, integraciones y modelos de datos pensados para durar.</span>
+            <span class="service__name">Mejora de sistemas existentes</span>
+            <span class="service__note">Revisamos el software que ya usás, proponemos mejoras y desarrollamos las funcionalidades que tu equipo necesita.</span>
           </li>
           <li class="service">
-            <span class="service__num">04</span>
-            <span class="service__name">Apps mobile</span>
-            <span class="service__note">iOS y Android con un solo equipo y una sola base de código cuando conviene.</span>
-          </li>
-          <li class="service">
-            <span class="service__num">05</span>
-            <span class="service__name">Cloud y DevOps</span>
-            <span class="service__note">Infraestructura, CI/CD y monitoreo para que el deploy deje de ser un evento.</span>
-          </li>
-          <li class="service">
-            <span class="service__num">06</span>
-            <span class="service__name">Mantenimiento del sistema</span>
-            <span class="service__note">Soporte, correcciones y evolución de sistemas que ya están en producción.</span>
+            <span class="service__name">Mantenimiento continuo opcional</span>
+            <span class="service__note">Podés sumar actualizaciones y correcciones periódicas para mantener el sistema estable y cuidar su rendimiento.</span>
           </li>
         </ul>
       </section>
@@ -174,17 +151,17 @@
     <section class="panel" id="panel-proyectos" role="tabpanel" aria-labelledby="tab-proyectos" tabindex="0" hidden>
       <section class="bento">
         <div class="bento__copy">
-          <p class="label">Proyectos</p>
-          <p>Trabajos documentados con permiso de cada cliente.</p>
-          <a class="cta js-mail" data-u="contacto" data-d="zon.net.ar" data-s="Nuevo proyecto" href="#">Pedir referencias <span aria-hidden="true">→</span></a>
+          <h2 class="label label--strong">Proyectos</h2>
+          <p>Nuestro primer caso cruza software y sostenibilidad. Estamos trabajando para simplificar cómo las organizaciones reúnen datos y estiman su huella de carbono.</p>
         </div>
         <div class="bento__guide" aria-hidden="true"><span>↓</span></div>
         <div class="project">
-          <p class="label">Nuestro trabajo con</p>
-          <h2 class="project__name">ITEC</h2>
-          <!-- TODO: fechas reales del proyecto -->
-          <p class="project__meta">Fechas · a confirmar</p>
-          <p class="project__note">Automatización y mejora de sistema de obtención de datos sobre la huella de carbono que dejan las empresas de Córdoba.</p>
+          <p class="project__meta with-detail-icon"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 4h8v6a4 4 0 0 1-8 0V4ZM8 6H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v5m-4 1h8"/></svg><span>Proyecto ganador del Córdoba Open Challenge 2026</span></p>
+          <h2 class="project__name">ZON — Plataforma de cálculo de huella de carbono</h2>
+          <span class="project__status">En desarrollo</span>
+          <p class="project__note">Junto al equipo del Instituto de Transformación Energética de Córdoba (ITEC), diseñamos una solución para digitalizar la recolección de datos y automatizar parte de la estimación de la huella de carbono.</p>
+          <p class="project__note">Las mentorías de profesionales de la red de Acento Global nos ayudaron a evaluar la viabilidad de la propuesta y definir cómo llevarla a la práctica.</p>
+          <a class="project__link" href="https://cordobaacelera.com.ar/acentoglobal/open-challenge/">Conocé el desafío de Acento Global <span aria-hidden="true">↗</span></a>
         </div>
       </section>
     </section>
@@ -195,7 +172,6 @@
   <!-- fichas de cada integrante: native dialog, opened by the "Ver ficha" buttons -->
   <!-- Contacto: se arma por JS desde data-* (no texto plano en HTML) para reducir scrapeo básico.
        Nota: esto NO bloquea bots que ejecuten JS; solo evita la cosecha directa del HTML estático. -->
-  <!-- TODO: completar descripción, portfolio y herramientas de cada uno -->
   <dialog class="profile" id="profile-mateo" aria-labelledby="profile-mateo-title">
     <div class="profile__head">
       <div>
@@ -206,21 +182,37 @@
         <button class="profile__close" aria-label="Cerrar ficha">×</button>
       </form>
     </div>
-    <p class="profile__about">Descripción pendiente.</p>
+    <p class="profile__about">Mateo desarrolla software con foco en backend y coordina cómo trabaja el equipo: desde el relevamiento de requerimientos junto con Tomás hasta la organización de tareas, entornos de desarrollo y entregas.</p>
+    <p class="profile__about">Estudiante avanzado de la Tecnicatura Universitaria Superior en Programación · UTN FRC.</p>
     <div class="profile__grid">
       <section>
         <p class="label">Contacto</p>
         <ul class="profile__list">
-          <li><a href="https://www.linkedin.com/in/mateo-del-lungo/" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.25 3c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 19.25 21H4.75A1.75 1.75 0 0 1 3 19.25V4.75C3 3.784 3.784 3 4.75 3zM4.75 4.5a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h14.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25zM8 18H6.5v-8H8zm3.5-7c.796-.588 1.858-1 3-1c.77 0 1.53.232 2.102.762c.584.538.898 1.312.898 2.238v5H16v-5c0-.574-.186-.925-.415-1.137c-.24-.22-.606-.363-1.085-.363c-.817 0-1.596.31-2.166.75c-.597.461-.834.954-.834 1.25V18H10v-8h1.5zM7.25 6.5a1 1 0 1 1 0 2a1 1 0 0 1 0-2"/></svg><span>LinkedIn</span></a></li>
+          <li><a href="https://www.linkedin.com/in/mateo-del-lungo/" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m1 3a4 4 0 0 1 4 4v1"/></svg><span>LinkedIn</span></a></li>
           <!-- Formato ofuscado: partir el dato en atributos; JS lo reconstruye al cargar. -->
-          <li><a class="js-mail" data-u="mateodellungo" data-d="gmail.com" href="#" aria-label="Email de Mateo"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.25 4H4.75A2.755 2.755 0 0 0 2 6.75v10.5A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25V6.75A2.755 2.755 0 0 0 19.25 4M4.75 5.5h14.5c.69 0 1.25.56 1.25 1.25v.975l-8.5 4.91l-8.5-4.91V6.75c0-.69.56-1.25 1.25-1.25m14.5 13H4.75c-.69 0-1.25-.56-1.25-1.25V9.46l8.5 4.91l8.5-4.91v7.79c0 .69-.56 1.25-1.25 1.25"/></svg><span class="js-mail-text"></span></a></li>
-          <li><a class="js-tel" data-cc="54" data-a="9 351" data-b="753" data-c="6490" href="#" aria-label="Teléfono de Mateo"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.275 21.885q-.157.001-.315-.02A19.17 19.17 0 0 1 2.135 5.04c-.09-.76.15-1.53.665-2.11C3.325 2.34 4.08 2 4.87 2h3.995c.565 0 1.06.38 1.21.925l.99 3.69c.115.43-.01.895-.325 1.21l-1.91 1.91a14.4 14.4 0 0 0 5.44 5.44l1.91-1.91c.315-.315.775-.44 1.21-.325l3.69.99c.545.145.925.645.925 1.21v3.995c0 .79-.34 1.545-.93 2.07a2.7 2.7 0 0 1-1.795.685zM4.87 3.5c-.36 0-.705.155-.945.425c-.235.265-.34.595-.3.94a17.664 17.664 0 0 0 15.51 15.51c.34.04.675-.065.94-.3c.27-.24.425-.585.425-.945v-3.805l-3.365-.9l-2.59 2.59l-.485-.25A15.9 15.9 0 0 1 7.235 9.94l-.25-.485l2.59-2.59l-.9-3.365z"/></svg><span class="js-tel-text"></span></a></li>
-          <li><a href="https://portfolio.mateodellungo.com.ar" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M9 17.5H7.5A5.503 5.503 0 0 1 2 12c0-3.035 2.465-5.5 5.5-5.5H9V8H7.5c-2.205 0-4 1.795-4 4s1.795 4 4 4H9zm7.5 0H15V16h1.5c2.205 0 4-1.795 4-4s-1.795-4-4-4H15V6.5h1.5c3.035 0 5.5 2.465 5.5 5.5s-2.465 5.5-5.5 5.5M7 11.25h10v1.5H7z" clip-rule="evenodd"/></svg><span>Portfolio</span></a></li>
+          <li><a class="js-mail" data-u="mateodellungo" data-d="gmail.com" href="#" aria-label="Email de Mateo"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="js-mail-text"></span></a></li>
+          <li><a class="js-tel" data-cc="54" data-a="9 351" data-b="753" data-c="6490" href="#" aria-label="Teléfono de Mateo"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 17h2"/></svg><span class="js-tel-text"></span></a></li>
+          <li><a href="https://portfolio.mateodellungo.com.ar" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12a24 24 0 0 0 18 0m-9 0v2"/></svg><span>Portfolio</span></a></li>
         </ul>
       </section>
-      <section>
+      <section class="profile__tools">
         <p class="label">Herramientas</p>
-        <p class="profile__pending">Pendiente de completar.</p>
+        <ul class="tags" role="list">
+          <li class="tag">C#</li>
+          <li class="tag">Java</li>
+          <li class="tag">Kotlin</li>
+          <li class="tag">TypeScript</li>
+          <li class="tag">.NET</li>
+          <li class="tag">Spring Boot</li>
+          <li class="tag">Angular</li>
+          <li class="tag">SQL Server</li>
+          <li class="tag">PostgreSQL</li>
+          <li class="tag">MongoDB</li>
+          <li class="tag">Git</li>
+          <li class="tag">Docker</li>
+          <li class="tag">Playwright</li>
+          <li class="tag">GitHub Actions</li>
+        </ul>
       </section>
     </div>
   </dialog>
@@ -229,28 +221,38 @@
     <div class="profile__head">
       <div>
         <p class="label">Ficha</p>
-        <h2 class="profile__name" id="profile-tomas-title">Tomas Aparicio</h2>
+        <h2 class="profile__name" id="profile-tomas-title">Tomás Aparicio</h2>
       </div>
       <form method="dialog">
         <button class="profile__close" aria-label="Cerrar ficha">×</button>
       </form>
     </div>
-    <p class="profile__about">Descripción pendiente.</p>
+    <p class="profile__about">Tomás trabaja en ingeniería de software y consultoría tecnológica. Releva requerimientos junto con Mateo, compara alternativas y ayuda a definir el alcance y la arquitectura de cada solución según su viabilidad técnica y económica.</p>
+    <p class="profile__about">Estudiante avanzado de Ingeniería en Sistemas de Información · UTN FRC.</p>
     <div class="profile__grid">
       <section>
         <p class="label">Contacto</p>
         <ul class="profile__list">
-          <li><a href="https://www.linkedin.com/in/tomas-aparicio/" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.25 3c.966 0 1.75.784 1.75 1.75v14.5A1.75 1.75 0 0 1 19.25 21H4.75A1.75 1.75 0 0 1 3 19.25V4.75C3 3.784 3.784 3 4.75 3zM4.75 4.5a.25.25 0 0 0-.25.25v14.5c0 .138.112.25.25.25h14.5a.25.25 0 0 0 .25-.25V4.75a.25.25 0 0 0-.25-.25zM8 18H6.5v-8H8zm3.5-7c.796-.588 1.858-1 3-1c.77 0 1.53.232 2.102.762c.584.538.898 1.312.898 2.238v5H16v-5c0-.574-.186-.925-.415-1.137c-.24-.22-.606-.363-1.085-.363c-.817 0-1.596.31-2.166.75c-.597.461-.834.954-.834 1.25V18H10v-8h1.5zM7.25 6.5a1 1 0 1 1 0 2a1 1 0 0 1 0-2"/></svg><span>LinkedIn</span></a></li>
-          <!-- Mismo formato: <a class="js-mail" data-u="usuario" data-d="dominio" href="#"><svg class="contact-icon" ...email...></svg><span class="js-mail-text"></span></a> -->
-          <li><span class="profile__pending">Gmail · pendiente</span></li>
-          <!-- Mismo formato: <a class="js-tel" data-cc="54" data-a="XXX" data-b="XXX" data-c="XXXX" href="#"><svg class="contact-icon" ...phone...></svg><span class="js-tel-text"></span></a> -->
-          <li><span class="profile__pending">Número · pendiente</span></li>
-          <li><a href="https://tomilomi.github.io/" target="_blank" rel="noopener noreferrer"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M9 17.5H7.5A5.503 5.503 0 0 1 2 12c0-3.035 2.465-5.5 5.5-5.5H9V8H7.5c-2.205 0-4 1.795-4 4s1.795 4 4 4H9zm7.5 0H15V16h1.5c2.205 0 4-1.795 4-4s-1.795-4-4-4H15V6.5h1.5c3.035 0 5.5 2.465 5.5 5.5s-2.465 5.5-5.5 5.5M7 11.25h10v1.5H7z" clip-rule="evenodd"/></svg><span>Portfolio</span></a></li>
+          <li><a href="https://www.linkedin.com/in/tomas-aparicio/" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 19v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2m1-14a3 3 0 0 1 0 6m1 3a4 4 0 0 1 4 4v1"/></svg><span>LinkedIn</span></a></li>
+          <li><a href="https://tomilomi.github.io/" target="_blank" rel="noopener noreferrer"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2M3 12a24 24 0 0 0 18 0m-9 0v2"/></svg><span>Portfolio</span></a></li>
         </ul>
       </section>
-      <section>
+      <section class="profile__tools">
         <p class="label">Herramientas</p>
-        <p class="profile__pending">Pendiente de completar.</p>
+        <ul class="tags" role="list">
+          <li class="tag">Java</li>
+          <li class="tag">Python</li>
+          <li class="tag">JavaScript</li>
+          <li class="tag">SQL</li>
+          <li class="tag">Spring Boot</li>
+          <li class="tag">React</li>
+          <li class="tag">PostgreSQL</li>
+          <li class="tag">Git</li>
+          <li class="tag">Docker</li>
+          <li class="tag">Linux</li>
+          <li class="tag">Maven</li>
+          <li class="tag">Excel para análisis cuantitativo</li>
+        </ul>
       </section>
     </div>
   </dialog>
@@ -259,55 +261,65 @@
     <div class="profile__head">
       <div>
         <p class="label">Ficha</p>
-        <h2 class="profile__name" id="profile-lucila-title">Lucila Olguin</h2>
+        <h2 class="profile__name" id="profile-lucila-title">Lucila Olguín</h2>
       </div>
       <form method="dialog">
         <button class="profile__close" aria-label="Cerrar ficha">×</button>
       </form>
     </div>
-    <p class="profile__about">Descripción pendiente.</p>
-    <div class="profile__grid">
-      <section>
-        <p class="label">Contacto</p>
-        <ul class="profile__list">
-          <li><span class="profile__pending">LinkedIn · pendiente</span></li>
-          <!-- Mismo formato: <a class="js-mail js-mail-text" data-u="usuario" data-d="dominio" href="#"></a> -->
-          <li><span class="profile__pending">Gmail · pendiente</span></li>
-          <!-- Mismo formato: <a class="js-tel js-tel-text" data-cc="54" data-a="XXX" data-b="XXX" data-c="XXXX" href="#"></a> -->
-          <li><span class="profile__pending">Número · pendiente</span></li>
-          <li><span class="profile__pending">Portfolio · pendiente</span></li>
-        </ul>
-      </section>
-      <section>
-        <p class="label">Herramientas</p>
-        <p class="profile__pending">Pendiente de completar.</p>
-      </section>
-    </div>
+    <p class="profile__about">Luci acompaña a los clientes durante el proyecto y traduce las decisiones del equipo a un lenguaje claro. Desde el diseño industrial, aporta criterios para aplicar normas y restricciones del proyecto, diseña la experiencia y las interfaces, y ayuda a organizar la documentación que entregamos.</p>
+    <p class="profile__about">Estudiante avanzada de Diseño Industrial.</p>
   </dialog>
 
   <footer class="footer">
-    <div class="footer__contact">
-      <a class="footer__mail js-mail" data-u="contacto" data-d="zon.net.ar" data-s="Nuevo proyecto" href="#" aria-label="Correo de contacto"><svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M19.25 4H4.75A2.755 2.755 0 0 0 2 6.75v10.5A2.755 2.755 0 0 0 4.75 20h14.5A2.755 2.755 0 0 0 22 17.25V6.75A2.755 2.755 0 0 0 19.25 4M4.75 5.5h14.5c.69 0 1.25.56 1.25 1.25v.975l-8.5 4.91l-8.5-4.91V6.75c0-.69.56-1.25 1.25-1.25m14.5 13H4.75c-.69 0-1.25-.56-1.25-1.25V9.46l8.5 4.91l8.5-4.91v7.79c0 .69-.56 1.25-1.25 1.25"/></svg><span class="js-mail-text"></span></a>
-      <button class="footer__copy js-copy-mail" type="button" data-u="contacto" data-d="zon.net.ar" aria-label="Copiar el correo de contacto">
-        <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-        </svg>
-        <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-      </button>
-      <span class="footer__copied" aria-live="polite"></span>
-    </div>
+    <section class="footer__contact-section" id="contacto" aria-labelledby="contacto-titulo" tabindex="-1">
+      <h2 class="label label--strong" id="contacto-titulo">Contacto</h2>
+      <div class="footer__contact">
+        <a class="footer__mail js-mail" data-u="contacto" data-d="zon.net.ar" data-s="Nuevo proyecto" href="#" aria-label="Correo de contacto"><svg class="detail-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span class="js-mail-text"></span></a>
+        <button class="footer__copy js-copy-mail" type="button" data-u="contacto" data-d="zon.net.ar" aria-label="Copiar el correo de contacto">
+          <svg class="icon-copy" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <svg class="icon-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+        </button>
+        <span class="footer__copied" aria-live="polite"></span>
+      </div>
+    </section>
     <div class="footer__meta">
-      <span>ZON · Grupo de software</span>
-      <span>Última actualización · Diciembre 2026 · v0.1.0</span>
+      <span>ZON · Consultoría y desarrollo de software</span>
       <span>© 2026</span>
     </div>
   </footer>
 
 </div>
 <script>
+  // tema oscuro (por defecto) y claro, persistido en el navegador
+  var themeToggle = document.getElementById('theme-toggle');
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var themeColors = { dark: '#000000', light: '#f0f8f5' };
+
+  function applyTheme(theme) {
+    if (theme !== 'light') theme = 'dark';
+    document.documentElement.dataset.theme = theme;
+    themeMeta.content = themeColors[theme];
+    themeToggle.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+  }
+
+  applyTheme(document.documentElement.dataset.theme);
+  themeToggle.hidden = false;
+  themeToggle.addEventListener('click', function () {
+    var next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+    applyTheme(next);
+    try {
+      localStorage.setItem('zon-theme', next);
+    } catch (error) {
+      // El cambio vale solo para esta visita cuando el navegador bloquea el almacenamiento.
+    }
+  });
+
   // tabs
   var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
   function selectTab(tab) {
@@ -407,4 +419,3 @@
 </script>
 </body>
 </html>
-
