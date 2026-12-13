@@ -300,6 +300,13 @@ h1 {
   background: var(--fg);
   color: var(--bg);
 }
+/* el CTA también es un <button> (abre el panel de contacto) y los botones no
+   heredan color ni fondo; :where() deja que .cta:hover siga ganando */
+:where(button).cta {
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+}
 
 /* photo slots — background-image keeps a failed request an intentional empty cell */
 .hero__media,
@@ -900,6 +907,78 @@ h1 {
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- contact drawer ---------- */
+.drawer {
+  width: min(440px, 100vw);
+  max-width: 100vw;
+  height: 100%;
+  max-height: 100%;
+  margin: 0 0 0 auto;
+  padding: clamp(20px, 3vw, 32px);
+  border: none;
+  border-left: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  overflow-y: auto;
+}
+.drawer::backdrop {
+  background: rgba(0, 0, 0, 0.7);
+  animation: backdrop-in 0.22s ease;
+}
+.drawer[open] {
+  animation: drawer-in 0.28s ease;
+}
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+.drawer__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.drawer__form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.field__input {
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.field__input::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+.field__input--area {
+  min-height: 132px;
+  resize: vertical;
+}
+.drawer__form .cta {
+  align-self: flex-start;
+}
+.drawer__hint {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
   color: var(--muted);
 }
 
