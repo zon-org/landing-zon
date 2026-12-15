@@ -3,8 +3,6 @@
 // Variables del proyecto en Pages: CF_ACCOUNT_ID y CF_EMAIL_TOKEN (secrets).
 // CONTACT_TO: destinatarios separados por coma; default mateodellungo@gmail.com.
 // Todos tienen que ser destination addresses verificadas en la cuenta (plan Free).
-// shortcut: sin Reply-To (no está confirmado el nombre del campo en el REST); el mail
-// del remitente va en el asunto y en el cuerpo, alcanza para responder a mano.
 const MIN_WORDS = 10;
 const MAX_CHARS = 4000;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -67,8 +65,8 @@ export async function onRequestPost({ request, env }) {
         },
         body: JSON.stringify({
           to,
-          from: { email: 'noreply@zon.net.ar', name: 'ZON Landing' },
-          replyTo: mail,
+          from: { address: 'noreply@zon.net.ar', name: 'ZON Landing' },
+          reply_to: mail,
           // el mail en el asunto evita que Gmail apile todas las consultas en un hilo
           subject: `Consulta a ZON — ${mail}`,
           text: `Nombre: ${nombre}\nMail: ${mail}\n\n${idea}`,
@@ -76,15 +74,14 @@ export async function onRequestPost({ request, env }) {
       },
     );
 
-    const resText = await res.text();
     if (!res.ok) {
-      console.error('email sending falló', res.status, resText);
-      return json({ error: 'Error enviando el correo', detail: resText, status: res.status }, 500);
+      console.error('email sending falló', res.status, await res.text());
+      return json({ error: 'Error enviando el correo' }, 500);
     }
 
     return json({ ok: true });
   } catch (err) {
     console.error('contact error', err);
-    return json({ error: err?.message || String(err) }, 500);
+    return json({ error: 'Error enviando el correo' }, 500);
   }
 }
