@@ -376,6 +376,9 @@ h1 {
   padding: 0;
   list-style: none;
 }
+.tags--compact {
+  gap: 6px;
+}
 .tag {
   border: 1px solid var(--line);
   padding: 4px 8px;
@@ -387,6 +390,11 @@ h1 {
   transition:
     color 0.15s linear,
     border-color 0.15s linear;
+}
+.tags--compact .tag {
+  padding: 3px 6px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
 }
 .tag:hover {
   color: var(--accent);
@@ -651,6 +659,12 @@ h1 {
   font-size: 12px;
 }
 .profile__list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--fg);
+}
+.profile__pending {
   display: inline-flex;
   align-items: center;
   gap: 8px;
